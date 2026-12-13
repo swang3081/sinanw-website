@@ -17,6 +17,31 @@
   },
   "publications": [
     {
+      "title_html": "EPIC: Robust Self-Intersection Handling via Early Prevention in Neural Cloth Simulation",
+      "authors_html": "<strong>Sinan Wang</strong>, Zhouyingcheng Liao, Jinjin He, Yuchen Sun, Duowen Chen, Jihun Yu, Taku Komura, and Bo Zhu",
+      "venue_html": "<em>arXiv preprint, 2026</em>",
+      "thumbnail": "assets/images/epic.jpg",
+      "thumbnail_alt": "EPIC teaser: SENC, NeDO without its classical collision filter, and EPIC on four garments",
+      "links": [
+        {
+          "label": "webpage",
+          "url": "https://swang3081.github.io/EPIC/"
+        },
+        {
+          "label": "paper",
+          "url": "https://arxiv.org/pdf/2612.16189"
+        },
+        {
+          "label": "code",
+          "url": "https://github.com/swang3081/EPIC"
+        },
+        {
+          "label": "video",
+          "url": "https://swang3081.github.io/EPIC/#video"
+        }
+      ]
+    },
+    {
       "title_html": "Neural Harmonic Measure Operator",
       "authors_html": "Jinjin He, <strong>Sinan Wang</strong>, Yuchen Sun, Bo Zhu",
       "venue_html": "<em>Neural Information Processing Systems (NeurIPS 2026)</em>",
