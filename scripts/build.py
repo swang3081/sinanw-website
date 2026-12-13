@@ -1,0 +1,70 @@
+"""Build all five sites without dependencies: python scripts/build.py."""
+from pathlib import Path
+import html
+import json
+import re
+import shutil
+
+ROOT = Path(__file__).resolve().parents[1]
+DIST = ROOT / "dist"
+SITES = ('home', 'hamwave', 'ogpp', 'vpfm', 'evm')
+SITE_URL = 'https://swang3081.github.io'
+
+
+def render(template, values):
+    def replacement(match):
+        key = match.group(1)
+        if key not in values:
+            raise ValueError(f'Unresolved template field: {key}')
+        return str(values[key])
+    return re.sub(r'\{\{([a-zA-Z0-9_.]+)\}\}', replacement, template)
+
+
+def publication(item, index):
+    # Existing IDs preserve the source selectors exactly. New publications may
+    # omit layout; the original instance-12 rules provide the same responsive layout.
+    layout = item.get('layout', {
+        'container_id': f'publication-{index}', 'container_instance': 12,
+        'image_id': f'publication-image-{index}', 'image_instance': 15,
+        'text_ids': [f'publication-{index}-{part}' for part in ('title', 'authors', 'venue', 'links')],
+        'frame_class': 'frame', 'deferred': False,
+    })
+    src = html.escape(item['thumbnail'], quote=True)
+    alt = html.escape(item.get('thumbnail_alt', ''), quote=True)
+    image = f'<img src="" data-src="{src}" alt="{alt}" />' if layout['deferred'] else f'<img src="{src}" alt="{alt}" />'
+    blocks = [item['title_html'], item['authors_html'], item['venue_html']]
+    if item.get('links'):
+        blocks.append(', '.join(f'<a href="{html.escape(link["url"], quote=True)}">{html.escape(link["label"])}</a>' for link in item['links']))
+    paragraphs = []
+    for ident, style, content in zip(layout['text_ids'], (4, 2, 6, 2), blocks):
+        instance = int(ident[4:]) if ident.startswith('text') and ident[4:].isdigit() else 33
+        paragraphs.append(f'<p id="{ident}" class="text-component instance-{instance} style-{style}">{content}</p>')
+    return render((ROOT / 'src/components/publication.html').read_text(encoding='utf-8').strip(),
+                  {**layout, 'image': image, 'text_blocks': ''.join(paragraphs)})
+
+
+def build():
+    # The output directory is fixed and verified before removal.
+    if DIST.resolve() != ROOT.resolve() / 'dist':
+        raise ValueError('Unexpected output path')
+    if DIST.exists():
+        shutil.rmtree(DIST)
+    shutil.copytree(ROOT / 'public', DIST)
+    for name in SITES:
+        data = json.loads((ROOT / 'src/data' / f'{name}.json').read_text(encoding='utf-8'))
+        values = {'site_url': SITE_URL, **{f'text.{key}': value for key, value in data['texts'].items()}}
+        if name == 'home':
+            values['publications'] = ''.join(publication(item, i) for i, item in enumerate(data['publications']))
+        output = render((ROOT / 'src/pages' / f'{name}.html').read_text(encoding='utf-8'), values)
+        path = DIST / ('' if name == 'home' else name) / 'index.html'
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(output, encoding='utf-8')
+    (DIST / '.nojekyll').touch()
+    # Keep #gallery as the original route; this alias supports easy sharing.
+    (DIST / 'gallery').mkdir(exist_ok=True)
+    (DIST / 'gallery/index.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/#gallery"><title>Gallery — Sinan Wang</title><a href="/#gallery">Open Gallery</a></html>', encoding='utf-8')
+    print(f'Built {len(SITES)} sites and Gallery in {DIST}')
+
+
+if __name__ == '__main__':
+    build()

@@ -1,0 +1,13 @@
+{
+  "source_url": "https://ogpp.sinanw.com/",
+  "texts": {
+    "text06": "Generative Modeling with Orbit-Space Particle Flow Matching",
+    "text02": "<em>ACM Transactions on Graphics, Vol. 45, No. 4 (SIGGRAPH 2026)</em>",
+    "text05": "<a href=\"/\">Sinan Wang*</a>, <a href=\"https://jinjinhe2001.github.io/\">Jinjin He*</a>, Shenyifan Lu, <a href=\"https://wrc042.github.io/\">Ruicheng Wang</a>, <a href=\"https://faculty.cc.gatech.edu/~turk/\">Greg Turk</a>, and <a href=\"https://faculty.cc.gatech.edu/~bozhu/\">Bo Zhu</a>",
+    "text08": "Abstract",
+    "text07": "We present Orbit-Space Geometric Probability Paths (OGPP), a particle-native flow-matching framework for generative modeling of particle systems. OGPP is motivated by two insights: (i) particles are defined up to permutation symmetries, so anonymous indexing inflates per-index target variance and yields curved, hard-to-learn flows; and (ii) particles live in physical space, so the flow terminal velocity has physical meaning and can encode geometric attributes, e.g., surface normals. OGPP instantiates three key components: (1) orbit-space canonicalization of the probability-path terminal endpoint, (2) particle index embeddings for role specialization, and (3) geometric probability paths with arc-length-aware terminal velocities that generate normals as a byproduct of the flow. We evaluate OGPP on minimal-surface benchmarks, where it reduces metric error by up to two orders of magnitude in a single inference step; on ShapeNet, where it matches the state of the art with 5x fewer steps and reaches airplane EMD comparable to DiT-3D with 26x fewer parameters and 5x fewer steps; and on single-shape encoding, where it produces normals and reconstructions competitive with 6D generators while operating entirely in 3D.",
+    "text04": "Video",
+    "text03": "BibTeX",
+    "text01": "<span class=\"p\"><code>@article{wang2026generative,<br /> title={Generative Modeling with Orbit-Space Particle Flow Matching},<br /> author={Wang, Sinan and He, Jinjin and Lu, Shenyifan and Wang, Ruicheng and Turk, Greg and Zhu, Bo},<br /> journal={ACM Transactions on Graphics (TOG)},<br /> volume={45},<br /> number={4},<br /> pages={1--27},<br /> year={2026},<br /> publisher={ACM New York, NY, USA}<br /> }</code></span>"
+  }
+}

@@ -1,0 +1,423 @@
+{
+  "source_url": "https://sinanw.com/",
+  "texts": {
+    "text05": "<span class=\"p\">Ph.D. Student<br /> Georgia Institute of Technology<br /> <a href=\"mailto:sinanwang142@gmail.com\"><strong>Email</strong></a>/<a href=\"https://github.com/swang3081\"><strong>Github</strong></a>/<a href=\"https://scholar.google.com/citations?user=akD7DCEAAAAJ&hl=en\"><strong>Google Scholar</strong></a>/<a href=\"https://x.com/SinanWang224087\"><strong>Twitter</strong></a>/<a href=\"https://www.linkedin.com/in/sinan-w/\"><strong>LinkedIn</strong></a>/<a href=\"https://www.youtube.com/channel/UCORxrAMPME8yNsw7MPerZZQ\"><strong>Youtube</strong></a>/<a href=\"#gallery\"><strong>Gallery</strong></a></span>",
+    "text02": "Hi! I&#39;m 王斯楠 (Sinan Wang)",
+    "text17": "I am a third-year CS Ph.D. student at Georgia Tech, supervised by <a href=\"https://faculty.cc.gatech.edu/~bozhu/\">Prof. Bo Zhu</a>, where I have also worked with Prof. <a href=\"https://faculty.cc.gatech.edu/~turk/\">Greg Turk</a>. I am also a Research Intern at Epic Games, working on world models under the supervision of <a href=\"https://scholar.google.com/citations?user=lU1dvHgAAAAJ&hl=en\">Dr. Jihun Yu</a>. I obtained my bachelor’s degree in Computer Science from the University of Hong Kong, where I worked with <a href=\"https://hku-cg.github.io/authors/taku-komura/\">Prof. Taku Komura</a>. My research interests lie in Physical Simulation, Physical AI, Generative AI, and Computer Graphics.",
+    "text08": "团团 (TuanTuan): Beijing, China, 3 months old (spring 2024) | Great Sand Dunes NP, CO, USA (summer 2026)",
+    "text07": "Selected Publications",
+    "text45": "Copyright © 2026 Sinan Wang. All rights reserved.",
+    "text40": "Gallery",
+    "text38": "A small collection of landscapes and moments I have photographed along the way.",
+    "text39": "Photographed at the Georgia Aquarium, Atlanta, USA",
+    "text41": "On the road to Yajiageng Pass, Western Sichuan, China",
+    "text43": "Left: Near Tinong Village (提弄秘境); Right: Near Kangding Airport. Western Sichuan, China",
+    "text42": "TuanTuan wants a slice of cake :)",
+    "text44": "Copyright © 2026 Sinan Wang. All rights reserved."
+  },
+  "publications": [
+    {
+      "title_html": "Neural Harmonic Measure Operator",
+      "authors_html": "Jinjin He, <strong>Sinan Wang</strong>, Yuchen Sun, Bo Zhu",
+      "venue_html": "<em>Neural Information Processing Systems (NeurIPS 2026)</em>",
+      "links": [
+        {
+          "label": "webpage",
+          "url": "https://jinjinhe2001.github.io/nhmo/"
+        },
+        {
+          "label": "paper",
+          "url": "https://arxiv.org/pdf/2609.35752"
+        },
+        {
+          "label": "code",
+          "url": "https://github.com/jinjinhe2001/NHMO-Neural-Harmonic-Measure-Operator"
+        }
+      ],
+      "thumbnail": "assets/images/image15.jpg?v=fe79a400",
+      "thumbnail_alt": "",
+      "layout": {
+        "container_id": "container12",
+        "container_instance": 12,
+        "image_id": "image15",
+        "image_instance": 15,
+        "text_ids": [
+          "text33",
+          "text54",
+          "text55",
+          "text56"
+        ],
+        "frame_class": "frame",
+        "deferred": false
+      }
+    },
+    {
+      "title_html": "Hamiltonian Two-Way Coupling of Nonlinear Waves and 3D Flows",
+      "authors_html": "<strong>Sinan Wang</strong>*, Ruicheng Wang*, Taiyuan Zhang, Fan Feng, Jinjin He, Yuchen Sun, Zhiqi Li, and Bo Zhu (*: co-first author)",
+      "venue_html": "<em>ACM Transactions on Graphics (SIGGRAPH Asia 2026)</em>",
+      "links": [
+        {
+          "label": "webpage",
+          "url": "/hamwave/"
+        },
+        {
+          "label": "paper",
+          "url": "https://arxiv.org/pdf/2608.25203"
+        },
+        {
+          "label": "code",
+          "url": "https://github.com/swang3081/Hamiltonian-Two-Way-Coupling-of-Nonlinear-Waves-and-3D-Flows"
+        },
+        {
+          "label": "video",
+          "url": "https://youtu.be/4OmikmRc6VI"
+        }
+      ],
+      "thumbnail": "assets/images/image14.jpg?v=fe79a400",
+      "thumbnail_alt": "",
+      "layout": {
+        "container_id": "container11",
+        "container_instance": 11,
+        "image_id": "image14",
+        "image_instance": 14,
+        "text_ids": [
+          "text50",
+          "text51",
+          "text52",
+          "text53"
+        ],
+        "frame_class": "frame",
+        "deferred": false
+      }
+    },
+    {
+      "title_html": "Unified Long-Short Flow Maps for Fast Generation",
+      "authors_html": "Zhiqi Li, Jinjin He, Duowen Chen, Ruicheng Wang, Shenyifan Lu, Yuxuan Liao, Yuchen Sun, <strong>Sinan Wang</strong>, and Bo Zhu",
+      "venue_html": "<em>SIGGRAPH Asia 2026 Conference Papers</em>",
+      "links": [],
+      "thumbnail": "assets/images/image08.jpg?v=fe79a400",
+      "thumbnail_alt": "",
+      "layout": {
+        "container_id": "container08",
+        "container_instance": 8,
+        "image_id": "image08",
+        "image_instance": 8,
+        "text_ids": [
+          "text30",
+          "text31",
+          "text32"
+        ],
+        "frame_class": "frame",
+        "deferred": false
+      }
+    },
+    {
+      "title_html": "Hermite-NGP: Gradient-Augmented Hash Encoding for Learning PDEs",
+      "authors_html": "Jinjin He, Zhiqi Li, <strong>Sinan Wang</strong>, Bo Zhu",
+      "venue_html": "<em>ICML 2026</em>",
+      "links": [
+        {
+          "label": "webpage",
+          "url": "https://jinjinhe2001.github.io/hermite-ngp/"
+        },
+        {
+          "label": "paper",
+          "url": "https://jinjinhe2001.github.io/hermite-ngp/static/pdfs/paper.pdf"
+        },
+        {
+          "label": "code",
+          "url": "https://github.com/jinjinhe2001/hermite-ngp"
+        }
+      ],
+      "thumbnail": "assets/images/image09.jpg?v=fe79a400",
+      "thumbnail_alt": "",
+      "layout": {
+        "container_id": "container09",
+        "container_instance": 9,
+        "image_id": "image09",
+        "image_instance": 9,
+        "text_ids": [
+          "text34",
+          "text35",
+          "text36",
+          "text37"
+        ],
+        "frame_class": "frame",
+        "deferred": false
+      }
+    },
+    {
+      "title_html": "Generative Modeling with Orbit-Space Particle Flow Matching",
+      "authors_html": "<strong>Sinan Wang</strong>*, Jinjin He*, Shenyifan Lu, Ruicheng Wang, Greg Turk, and Bo Zhu (*: co-first author)",
+      "venue_html": "<em>ACM Transactions on Graphics (SIGGRAPH 2026)</em>",
+      "links": [
+        {
+          "label": "webpage",
+          "url": "/ogpp/"
+        },
+        {
+          "label": "paper",
+          "url": "https://arxiv.org/pdf/2605.02222"
+        },
+        {
+          "label": "code",
+          "url": "https://github.com/swang3081/OGPP.git"
+        },
+        {
+          "label": "video",
+          "url": "https://youtu.be/0qnH2FTr0RY"
+        }
+      ],
+      "thumbnail": "assets/images/image13.png?v=fe79a400",
+      "thumbnail_alt": "",
+      "layout": {
+        "container_id": "container10",
+        "container_instance": 10,
+        "image_id": "image13",
+        "image_instance": 13,
+        "text_ids": [
+          "text46",
+          "text47",
+          "text48",
+          "text49"
+        ],
+        "frame_class": "frame",
+        "deferred": false
+      }
+    },
+    {
+      "title_html": "Fluid Simulation on Vortex Particle Flow Maps",
+      "authors_html": "<strong>Sinan Wang</strong>, Junwei Zhou, Fan Feng, Zhiqi Li, Yuchen Sun, Duowen Chen, Greg Turk, and Bo Zhu",
+      "venue_html": "<em>ACM Transactions on Graphics (SIGGRAPH 2025)</em> · <span style=\"color: #E67E22\"><a href=\"https://www.youtube.com/watch?v=HfHC0wNYry8\"><strong>Technical Papers Trailer</strong></a></span> &amp; <span style=\"color: #E67E22\"><a href=\"https://www.youtube.com/watch?v=rRMlhHDCNr0\"><strong>2-Minute Papers</strong></a></span>",
+      "links": [
+        {
+          "label": "webpage",
+          "url": "/vpfm/"
+        },
+        {
+          "label": "paper",
+          "url": "https://arxiv.org/pdf/2505.21946"
+        },
+        {
+          "label": "code",
+          "url": "https://github.com/pfm-gatech/VPFM"
+        },
+        {
+          "label": "video",
+          "url": "https://youtu.be/8DukQvmr2EI"
+        }
+      ],
+      "thumbnail": "assets/images/image06.jpg?v=fe79a400",
+      "thumbnail_alt": "",
+      "layout": {
+        "container_id": "container06",
+        "container_instance": 6,
+        "image_id": "image06",
+        "image_instance": 6,
+        "text_ids": [
+          "text22",
+          "text23",
+          "text24",
+          "text25"
+        ],
+        "frame_class": "frame",
+        "deferred": false
+      }
+    },
+    {
+      "title_html": "Leapfrog Flow Maps for Real-Time Fluid Simulation",
+      "authors_html": "Yuchen Sun, Junlin Li, Ruicheng Wang, <strong>Sinan Wang</strong>, Zhiqi Li, Bart G. van Bloemen Waanders, and Bo Zhu",
+      "venue_html": "<em>ACM Transactions on Graphics (SIGGRAPH 2025)</em>",
+      "links": [
+        {
+          "label": "webpage",
+          "url": "https://yuchen-sun-cg.github.io/projects/lfm/"
+        },
+        {
+          "label": "paper",
+          "url": "https://yuchen-sun-cg.github.io/projects/lfm/static/pdfs/SIG_2025_Leapfrog_Flow_Maps.pdf"
+        },
+        {
+          "label": "code",
+          "url": "https://github.com/yuchen-sun-cg/lfm"
+        },
+        {
+          "label": "video",
+          "url": "https://youtu.be/-LK3ZDMByCE"
+        }
+      ],
+      "thumbnail": "assets/images/image07.jpg?v=fe79a400",
+      "thumbnail_alt": "",
+      "layout": {
+        "container_id": "container07",
+        "container_instance": 7,
+        "image_id": "image07",
+        "image_instance": 7,
+        "text_ids": [
+          "text26",
+          "text27",
+          "text28",
+          "text29"
+        ],
+        "frame_class": "frame",
+        "deferred": false
+      }
+    },
+    {
+      "title_html": "EDGE: Epsilon-Difference Gradient Evolution for Buffer-Free Flow Maps",
+      "authors_html": "Zhiqi Li*, Ruicheng Wang*, Junlin Li*, Duowen Chen, <strong>Sinan Wang</strong>, and Bo Zhu",
+      "venue_html": "<em>ACM Transactions on Graphics (SIGGRAPH 2025)</em>",
+      "links": [
+        {
+          "label": "webpage",
+          "url": "https://pearseven.github.io/EDGEProject/"
+        },
+        {
+          "label": "paper",
+          "url": "https://pearseven.github.io/EDGEProject/static/pdfs/SIG_2025__Buffer_free_flow_map.pdf"
+        },
+        {
+          "label": "code",
+          "url": "https://github.com/pfm-gatech/EDGE-Flow-Maps"
+        },
+        {
+          "label": "video",
+          "url": "https://www.youtube.com/watch?v=IH4WWuEFoqA"
+        }
+      ],
+      "thumbnail": "assets/images/image05.jpg?v=fe79a400",
+      "thumbnail_alt": "",
+      "layout": {
+        "container_id": "container05",
+        "container_instance": 5,
+        "image_id": "image05",
+        "image_instance": 5,
+        "text_ids": [
+          "text18",
+          "text19",
+          "text20",
+          "text21"
+        ],
+        "frame_class": "frame",
+        "deferred": false
+      }
+    },
+    {
+      "title_html": "An Eulerian Vortex Method on Flow Maps",
+      "authors_html": "<strong>Sinan Wang</strong>, Yitong Deng, Molin Deng, Hong-Xing Yu, Junwei Zhou, Duowen Chen, Taku Komura, Jiajun Wu, and Bo Zhu",
+      "venue_html": "<em>ACM Transactions on Graphics (SIGGRAPH Asia 2024)</em>",
+      "links": [
+        {
+          "label": "webpage",
+          "url": "/evm/"
+        },
+        {
+          "label": "paper",
+          "url": "https://dl.acm.org/doi/10.1145/3687996"
+        },
+        {
+          "label": "code",
+          "url": "https://github.com/swang3081/An-Eulerian-Vortex-Method-on-Flow-Maps.git"
+        },
+        {
+          "label": "video",
+          "url": "https://youtu.be/okVnD-rCYrw"
+        }
+      ],
+      "thumbnail": "assets/images/image04.jpg?v=fe79a400",
+      "thumbnail_alt": "",
+      "layout": {
+        "container_id": "container04",
+        "container_instance": 4,
+        "image_id": "image04",
+        "image_instance": 4,
+        "text_ids": [
+          "text13",
+          "text14",
+          "text15",
+          "text16"
+        ],
+        "frame_class": "frame",
+        "deferred": false
+      }
+    },
+    {
+      "title_html": "SENC: Handling Self-collision in Neural Cloth Simulation",
+      "authors_html": "Zhouyingcheng Liao*, <strong>Sinan Wang*</strong>, Taku Komura (*: co-first author)",
+      "venue_html": "<em>ECCV 2024</em>",
+      "links": [
+        {
+          "label": "webpage",
+          "url": "https://zycliao.com/senc/"
+        },
+        {
+          "label": "paper",
+          "url": "https://arxiv.org/abs/2407.12479"
+        },
+        {
+          "label": "code",
+          "url": "https://github.com/zycliao/senc-codes"
+        },
+        {
+          "label": "video",
+          "url": "https://youtu.be/5J7oFJIIE_I"
+        }
+      ],
+      "thumbnail": "assets/images/image01.jpg?v=fe79a400",
+      "thumbnail_alt": "",
+      "layout": {
+        "container_id": "container01",
+        "container_instance": 1,
+        "image_id": "image01",
+        "image_instance": 1,
+        "text_ids": [
+          "text09",
+          "text10",
+          "text11",
+          "text12"
+        ],
+        "frame_class": "frame",
+        "deferred": false
+      }
+    },
+    {
+      "title_html": "Eulerian-Lagrangian Fluid Simulation on Particle Flow Maps",
+      "authors_html": "Junwei Zhou, Duowen Chen, Molin Deng, Yitong Deng, Yuchen Sun, <strong>Sinan Wang</strong>, Shiying Xiong, and Bo Zhu",
+      "venue_html": "<em>ACM Transactions on Graphics (SIGGRAPH 2024)</em>",
+      "links": [
+        {
+          "label": "webpage",
+          "url": "https://zjw49246.github.io/projects/pfm/"
+        },
+        {
+          "label": "paper",
+          "url": "https://arxiv.org/abs/2405.09672"
+        },
+        {
+          "label": "code",
+          "url": "https://github.com/zjw49246/particle-flow-maps"
+        },
+        {
+          "label": "video",
+          "url": "https://www.youtube.com/watch?v=aErgFhxil7o"
+        }
+      ],
+      "thumbnail": "assets/images/image03.jpg?v=fe79a400",
+      "thumbnail_alt": "",
+      "layout": {
+        "container_id": "container03",
+        "container_instance": 3,
+        "image_id": "image03",
+        "image_instance": 3,
+        "text_ids": [
+          "text01",
+          "text03",
+          "text04",
+          "text06"
+        ],
+        "frame_class": "frame",
+        "deferred": false
+      }
+    }
+  ]
+}

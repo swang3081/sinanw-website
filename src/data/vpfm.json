@@ -1,0 +1,14 @@
+{
+  "source_url": "https://vpfm.sinanw.com/",
+  "texts": {
+    "text06": "Fluid Simulation on Vortex Particle Flow Maps",
+    "text02": "<em>ACM Transactions on Graphics, Vol. 44, No. 4 (SIGGRAPH 2025)</em>",
+    "text09": "<span style=\"color: #E67E22\"><a href=\"https://www.youtube.com/watch?v=HfHC0wNYry8\"><strong>Technical Papers Trailer</strong></a></span> &amp; <span style=\"color: #E67E22\"><a href=\"https://www.youtube.com/watch?v=rRMlhHDCNr0\"><strong>2-Minute Papers</strong></a></span>",
+    "text05": "<a href=\"/\">Sinan Wang</a>, <a href=\"https://zjw49246.github.io/website/\">Junwei Zhou</a>, <a href=\"https://sking8.github.io/\">Fan Feng</a>, <a href=\"https://zhiqili-cg.github.io/\">Zhiqi Li</a>, <a href=\"https://yuchen-sun-cg.github.io/\">Yuchen Sun</a>, <a href=\"https://cdwj.github.io\">Duowen Chen</a>, <a href=\"https://faculty.cc.gatech.edu/~turk/\">Greg Turk</a>, and <a href=\"https://faculty.cc.gatech.edu/~bozhu/\">Bo Zhu</a>",
+    "text08": "Abstract",
+    "text07": "We propose the Vortex Particle Flow Map (VPFM) method to simulate incompressible flow with complex vortical evolution in the presence of dynamic solid boundaries. The core insight of our approach is that vorticity is an ideal quantity for evolution on particle flow maps, enabling significantly longer flow map distances compared to other fluid quantities like velocity or impulse. To achieve this goal, we developed a hybrid Eulerian-Lagrangian representation that evolves vorticity and flow map quantities on vortex particles, while reconstructing velocity on a background grid. The method integrates three key components: (1) a vorticity-based particle flow map framework, (2) an accurate Hessian evolution scheme on particles, and (3) a solid boundary treatment for no-through and no-slip conditions in VPFM. These components collectively allow a substantially longer flow map length (3-12 times longer) than the state-of-the-art, enhancing vorticity preservation over extended spatiotemporal domains. We validated the performance of VPFM through diverse simulations, demonstrating its effectiveness in capturing complex vortex dynamics and turbulence phenomena.",
+    "text04": "Video",
+    "text03": "BibTeX",
+    "text01": "<span class=\"p\"><code>@article{wang2025vortex,<br /> title={Fluid Simulation on Vortex Particle Flow Maps},<br /> author={Wang, Sinan and Zhou, Junwei and Feng, Fan and Li, Zhiqi and Sun, Yuchen and Chen, Duowen and Turk, Greg and Zhu, Bo},<br /> journal={ACM Transactions on Graphics (TOG)},<br /> volume={44},<br /> number={4},<br /> pages={1--24},<br /> year={2025},<br /> publisher={ACM New York, NY, USA}<br /> }</code></span>"
+  }
+}
