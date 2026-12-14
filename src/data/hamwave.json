@@ -9,5 +9,245 @@
     "text04": "Video",
     "text03": "BibTeX",
     "text01": "<span class=\"p\"><code><br /> @article{wang2026hamiltonian,<br /> title={Hamiltonian Two-Way Coupling of Nonlinear Waves and 3D Flows},<br /> author={Wang, Sinan and Wang, Ruicheng and Zhang, Taiyuan and Feng, Fan and He, Jinjin and Sun, Yuchen and Li, Zhiqi and Zhu, Bo},<br /> journal={ACM Transactions on Graphics (TOG)},<br /> volume={45},<br /> number={6},<br /> pages={1--20},<br /> year={2026},<br /> publisher={ACM New York, NY, USA},<br /> doi={10.1145/3842540}<br /> }<br /> </code></span>"
+  },
+  "project": {
+    "acronym": "HamWave",
+    "description": "A Hamiltonian framework for coupling nonlinear ocean waves with local 3D fluid simulation, including splashes, ship wakes, and interacting boats.",
+    "tldr": "Evolve nonlinear, dispersive waves over a 2D ocean and exchange a consistent surface state with local 3D fluid regions, so splashes and ship wakes cross the interface with fewer visible artifacts.",
+    "authors": [
+      {
+        "name": "Sinan Wang",
+        "url": "/",
+        "affiliations": [
+          "1"
+        ]
+      },
+      {
+        "name": "Ruicheng Wang",
+        "url": "https://wrc042.github.io/",
+        "affiliations": [
+          "1"
+        ]
+      },
+      {
+        "name": "Taiyuan Zhang",
+        "url": "https://taiyuan-zhang.github.io/",
+        "affiliations": [
+          "2"
+        ]
+      },
+      {
+        "name": "Fan Feng",
+        "url": "https://sking8.github.io/",
+        "affiliations": [
+          "2"
+        ]
+      },
+      {
+        "name": "Jinjin He",
+        "url": "https://jinjinhe2001.github.io/",
+        "affiliations": [
+          "1"
+        ]
+      },
+      {
+        "name": "Yuchen Sun",
+        "url": "https://yuchen-sun-cg.github.io/",
+        "affiliations": [
+          "1"
+        ]
+      },
+      {
+        "name": "Zhiqi Li",
+        "url": "https://zhiqili-cg.github.io/",
+        "affiliations": [
+          "1"
+        ]
+      },
+      {
+        "name": "Bo Zhu",
+        "url": "https://faculty.cc.gatech.edu/~bozhu/",
+        "affiliations": [
+          "1"
+        ]
+      }
+    ],
+    "affiliations": [
+      {
+        "id": "1",
+        "name": "Georgia Institute of Technology"
+      },
+      {
+        "id": "2",
+        "name": "Dartmouth College"
+      }
+    ],
+    "author_note": "Sinan Wang and Ruicheng Wang contributed equally.",
+    "links": {
+      "paper": "https://arxiv.org/pdf/2608.25203",
+      "arxiv": "https://arxiv.org/abs/2608.25203",
+      "code": "https://github.com/swang3081/Hamiltonian-Two-Way-Coupling-of-Nonlinear-Waves-and-3D-Flows"
+    },
+    "youtube": {
+      "id": "4OmikmRc6VI",
+      "title": "Hamiltonian Two-Way Coupling of Nonlinear Waves and 3D Flows"
+    },
+    "hero": {
+      "src": "/hamwave/figures/overview.png",
+      "original": "/hamwave/figures/overview.pdf",
+      "width": 3200,
+      "height": 1132,
+      "alt": "Near and far views of a seaplane landing, a battleship in heavy waves, two chasing boats, and a surfacing submarine.",
+      "caption": "A nonlinear 2D ocean carries long-range waves while embedded 3D fluid regions resolve splashes and motion around the vehicles. Paper Figure 1."
+    },
+    "stats": [
+      {
+        "value": "1.7–5×",
+        "label": "lower mean wave-height error than the tested SWE, BEM, and Airy baselines"
+      },
+      {
+        "value": ">1,000×",
+        "label": "faster than BEM in the Order-2 wave-propagation benchmark"
+      },
+      {
+        "value": ">4×",
+        "label": "faster than full-domain GPU NB-FLIP in the single-boat scene"
+      },
+      {
+        "value": "180 × 90 m",
+        "label": "ocean domain in the two-boat demonstration"
+      }
+    ],
+    "sections": [
+      {
+        "id": "results",
+        "title": "Large oceans, local 3D detail",
+        "subtitle": "Resolve splashes near moving objects while propagating their waves across the surrounding ocean.",
+        "paragraphs": [
+          "A full 3D fluid simulation becomes expensive as the ocean grows. HamWave places a 3D Navier–Stokes solver around the action and evolves the surrounding surface with a nonlinear, dispersive 2D wave model. Multiple 3D regions can interact through the same wave field."
+        ],
+        "figures": [
+          {
+            "src": "/hamwave/figures/seaplane.png",
+            "original": "/hamwave/figures/seaplane.pdf",
+            "width": 3200,
+            "height": 677,
+            "alt": "A sequence of seaplane touchdown views, with close-up insets and a final long wake extending across the ocean.",
+            "caption": "A seaplane lands in a 160 m × 40 m ocean domain. Its local 3D simulation captures touchdown and spray, while the 2D wave solver carries the long trailing wake beyond the fluid box. Paper Figure 7."
+          },
+          {
+            "src": "/hamwave/figures/chasing-boats.png",
+            "original": "/hamwave/figures/chasing-boats.pdf",
+            "width": 3200,
+            "height": 896,
+            "alt": "Four close views of two boats following curved paths and a wide view showing their long interacting wakes.",
+            "caption": "Two independent 3D fluid boxes communicate through a shared 180 m × 90 m wave domain. The trailing boat responds to the leading boat’s wake and the ambient waves. Paper Figure 10."
+          }
+        ]
+      },
+      {
+        "id": "method",
+        "title": "One consistent surface state",
+        "subtitle": "Surface elevation and surface velocity potential connect the wave model to the 3D flow.",
+        "paragraphs": [
+          "The wave solver advances the canonical Zakharov pair: surface elevation <em>η</em> and surface potential <em>ψ</em>. A high-order spectral expansion retains nonlinear wave interactions while preserving wavelength-dependent propagation. The same mathematical maps transfer information in both coupling directions."
+        ],
+        "figures": [
+          {
+            "src": "/hamwave/figures/coupling.png",
+            "original": "/hamwave/figures/coupling.pdf",
+            "width": 2727,
+            "height": 1371,
+            "alt": "Two-way coupling diagram showing depth-dependent velocity reconstruction for the 3D fluid box and surface-height relaxation back to the 2D wave grid.",
+            "caption": "Left: the wave state supplies depth-resolved velocity and surface boundary conditions to the 3D solver. Right: implicit relaxation transfers the 3D surface height back to the wave model, while waves outside the box evolve freely. Paper Figure 4."
+          }
+        ],
+        "cards": [
+          {
+            "title": "Nonlinear waves at FFT cost",
+            "text": "The Craig–Sulem expansion evaluates nonlinear surface dynamics using Fourier transforms and pointwise products on a regular grid, without tracking or remeshing a surface mesh."
+          },
+          {
+            "title": "2D waves drive 3D flow",
+            "text": "Finite-depth harmonic kernels reconstruct the fluid velocity at each depth. These velocities and the wave height define boundary conditions around the embedded 3D region."
+          },
+          {
+            "title": "3D motion returns to the ocean",
+            "text": "An implicitly integrated relaxation source brings the wave height toward the 3D surface. An inverse Dirichlet–Neumann map reconstructs a consistent surface potential."
+          },
+          {
+            "title": "A tunable nonlinear model",
+            "text": "The parameter ε interpolates from linear Airy waves at ε = 0 to the nonlinear truncated Zakharov system at ε = 1, allowing a scene-dependent tradeoff between accuracy and stability."
+          }
+        ]
+      },
+      {
+        "id": "comparisons",
+        "title": "Accuracy across the interface",
+        "subtitle": "Controlled tests separate wave-model accuracy from the quality of two-way coupling.",
+        "paragraphs": [
+          "Against a high-resolution 3D reference, the standalone wave model reduces time-averaged mean wave-height error by 1.7–5× relative to the tested SWE, BEM, and Airy DK baselines. The nonlinear wave step costs more than the linear alternatives, but remains much cheaper than BEM."
+        ],
+        "figures": [
+          {
+            "src": "/hamwave/figures/stokes-accuracy.png",
+            "original": "/hamwave/figures/stokes-accuracy.pdf",
+            "width": 2600,
+            "height": 1560,
+            "alt": "Four plots compare linear, partly nonlinear, and fully nonlinear surface waves with analytical Stokes profiles after multiple wave periods.",
+            "caption": "In four weakly nonlinear, non-breaking Stokes-wave tests, the linear model drifts out of phase. The fully nonlinear HOS-3 result remains close to the analytical profile; the intermediate ε = 0.5 result lies between them. Paper Figure 2."
+          },
+          {
+            "src": "/hamwave/figures/dispersion-comparison.png",
+            "original": "/hamwave/figures/dispersion-comparison.pdf",
+            "width": 3200,
+            "height": 966,
+            "alt": "Color maps compare waves crossing the boundaries of a 3D region under four different 2D–3D coupling schemes.",
+            "caption": "All four methods use the same 3D NB-FLIP solver. HamWave produces a more consistent wave field across the 2D–3D interface, reducing the asymmetric or mismatched propagation visible in the other coupling schemes. Paper Figure 6."
+          },
+          {
+            "src": "/hamwave/figures/wake-comparison.png",
+            "original": "/hamwave/figures/wake-comparison.pdf",
+            "width": 2600,
+            "height": 4782,
+            "alt": "Seven stacked boat-wake comparisons labeled a through g, with red boxes highlighting spurious stern reflections in several baselines.",
+            "caption": "Single-boat comparison: (a) SWE coupling; (b) FAB + Airy DK; (c) added velocity relaxation; (d) the proposed wave model with prior coupling; (e) the full method; (f) NB-FLIP; (g) a 3D Eulerian reference. The full method preserves the Kelvin wake with minimal spurious reflection. Paper Figure 12.",
+            "layout": "narrow"
+          }
+        ],
+        "cards": [
+          {
+            "title": "85.0 ms versus 363 ms",
+            "text": "In the single-boat scene, the coupled method takes 85.0 ms per substep versus 363 ms for a full-domain GPU NB-FLIP simulation. Experiments were run on an NVIDIA GeForce RTX 4090."
+          },
+          {
+            "title": "Nonlinearity matters",
+            "text": "The Stokes-wave tests isolate the amplitude-dependent frequency shift that a linear model misses. The coupling tests then show why matching the wave dynamics matters at the boundary of a nonlinear 3D solver."
+          }
+        ]
+      },
+      {
+        "id": "limitations",
+        "title": "Scope and limitations",
+        "subtitle": "The method trades some speed and stability for improved nonlinear accuracy.",
+        "paragraphs": [
+          "The 2D height field cannot represent overturning waves, and the fully nonlinear setting is not unconditionally stable. Strongly forced scenes may require reducing ε. Residual interface reflections remain in demanding cases such as the battleship scene; the rendered demonstrations use added spectral detail and whitewater to reduce their visibility. Quantitative comparisons disable the added render-time ripples."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Paper and figure source: arXiv 2608.25203v1",
+        "url": "https://arxiv.org/abs/2608.25203v1"
+      },
+      {
+        "label": "Original LaTeX and figure archive",
+        "url": "https://arxiv.org/src/2608.25203v1"
+      },
+      {
+        "label": "Figures reproduced under CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ]
   }
 }

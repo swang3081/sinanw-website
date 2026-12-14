@@ -9,5 +9,209 @@
     "text04": "Video",
     "text03": "BibTeX",
     "text01": "<span class=\"p\"><code>@article{wang2026generative,<br /> title={Generative Modeling with Orbit-Space Particle Flow Matching},<br /> author={Wang, Sinan and He, Jinjin and Lu, Shenyifan and Wang, Ruicheng and Turk, Greg and Zhu, Bo},<br /> journal={ACM Transactions on Graphics (TOG)},<br /> volume={45},<br /> number={4},<br /> pages={1--27},<br /> year={2026},<br /> publisher={ACM New York, NY, USA}<br /> }</code></span>"
+  },
+  "project": {
+    "acronym": "OGPP",
+    "description": "Generate particle configurations and 3D shapes with flow matching that respects particle symmetries and encodes surface normals in the motion itself.",
+    "tldr": "Give each particle a consistent role, then let its trajectory carry geometry. OGPP generates particle positions with fewer inference steps and recovers surface normals from the terminal velocity of a 3D flow.",
+    "authors": [
+      {
+        "name": "Sinan Wang*",
+        "url": "/",
+        "affiliations": [
+          "1"
+        ]
+      },
+      {
+        "name": "Jinjin He*",
+        "url": "https://jinjinhe2001.github.io/",
+        "affiliations": [
+          "1"
+        ]
+      },
+      {
+        "name": "Shenyifan Lu",
+        "affiliations": [
+          "1"
+        ]
+      },
+      {
+        "name": "Ruicheng Wang",
+        "url": "https://wrc042.github.io/",
+        "affiliations": [
+          "1"
+        ]
+      },
+      {
+        "name": "Greg Turk",
+        "url": "https://faculty.cc.gatech.edu/~turk/",
+        "affiliations": [
+          "1"
+        ]
+      },
+      {
+        "name": "Bo Zhu",
+        "url": "https://faculty.cc.gatech.edu/~bozhu/",
+        "affiliations": [
+          "1"
+        ]
+      }
+    ],
+    "affiliations": [
+      {
+        "id": "1",
+        "name": "Georgia Institute of Technology"
+      }
+    ],
+    "author_note": "* Equal contribution.",
+    "links": {
+      "paper": "https://arxiv.org/pdf/2605.02222",
+      "arxiv": "https://arxiv.org/abs/2605.02222",
+      "code": "https://github.com/swang3081/OGPP"
+    },
+    "youtube": {
+      "id": "0qnH2FTr0RY",
+      "title": "Generative Modeling with Orbit-Space Particle Flow Matching"
+    },
+    "hero": {
+      "src": "/ogpp/figures/overview.png",
+      "original": "/ogpp/figures/overview.pdf",
+      "alt": "OGPP generates point-cloud shapes, reconstructed meshes, minimal-surface boundaries, branching particle clusters, and electron configurations.",
+      "caption": "One particle-based framework spans shape generation, surface reconstruction, and energy-driven particle systems. Geometric probability paths also generate surface normals as part of the flow."
+    },
+    "stats": [
+      {
+        "value": "1 step",
+        "label": "Three-anchor minimal-surface generation"
+      },
+      {
+        "value": "5×",
+        "label": "Fewer ShapeNet steps than NSOT (200 vs. 1,000)"
+      },
+      {
+        "value": "26M",
+        "label": "Parameters in the ShapeNet model"
+      },
+      {
+        "value": "3D",
+        "label": "Flow state for joint position and normal generation"
+      }
+    ],
+    "sections": [
+      {
+        "id": "method",
+        "title": "Three choices for particle generation",
+        "subtitle": "Consistent particle roles and geometry-aware trajectories make the learning problem more structured.",
+        "paragraphs": [
+          "A particle set stays the same when its indices are permuted, but a velocity network can see very different targets. OGPP selects a canonical ordering for the data endpoint and gives each index a learned embedding. For surface generation, quadratic Hermite paths align the final velocity with the target normal, while an arc-length-aware speed makes samples along each trajectory more uniform."
+        ],
+        "cards": [
+          {
+            "title": "Canonicalize the endpoint",
+            "text": "Choose one representative of each particle configuration. The data endpoint is ordered; the initial noise remains unsorted."
+          },
+          {
+            "title": "Give particles an identity",
+            "text": "Learnable index embeddings let individual particles specialize to consistent spatial roles instead of averaging incompatible targets."
+          },
+          {
+            "title": "Encode normals in motion",
+            "text": "The final position defines the surface point. The direction of the final velocity supplies its normal, without adding a separate normal output."
+          }
+        ],
+        "figures": [
+          {
+            "src": "/ogpp/figures/method.png",
+            "original": "/ogpp/figures/method.pdf",
+            "alt": "Diagram of endpoint canonicalization, per-particle index embeddings, and geometric paths feeding a velocity-prediction network.",
+            "caption": "OGPP combines endpoint canonicalization, particle index embeddings, and geometric probability paths. Coordinates, time, and particle identity condition the velocity network."
+          }
+        ]
+      },
+      {
+        "id": "results",
+        "title": "Minimal surfaces in one step",
+        "subtitle": "A controlled benchmark for learning coherent particle arrangements.",
+        "paragraphs": [
+          "In this 2D analogue of minimal surfaces, the model generates soap-film boundaries around three anchor points while satisfying an area constraint. With the same 5M-parameter model size, OGPP achieves an area-fraction error of <strong>0.004 in one step</strong>, compared with 0.700 for Original FM, 0.689 for Minibatch OT, and 0.040 for EqFM."
+        ],
+        "figures": [
+          {
+            "src": "/ogpp/figures/minimal-surfaces.png",
+            "original": "/ogpp/figures/minimal-surfaces.pdf",
+            "alt": "Three rows of boundary samples compare initial noise, one-step and ten-step generations, and ground truth for three-anchor minimal surfaces.",
+            "caption": "Blue particles form the generated boundary; red particles mark the anchors. OGPP recovers coherent curves in one inference step. The rightmost column shows ground truth."
+          }
+        ]
+      },
+      {
+        "id": "shapenet",
+        "title": "ShapeNet point-cloud generation",
+        "subtitle": "A 26M-parameter model generates 2,048-point shapes directly in physical space.",
+        "paragraphs": [
+          "We evaluate airplane, chair, and car generation. At 200 inference steps, OGPP is competitive with NSOT at 1,000 steps. On airplanes, its EMD-based 1-NNA score is 58.77%, comparable to DiT-3D XL at 58.67%, using 26M rather than 675M parameters and 200 rather than 1,000 steps. For this metric, values closer to 50% indicate better distribution matching."
+        ],
+        "figures": [
+          {
+            "src": "/ogpp/figures/shapenet-comparison.png",
+            "original": "/ogpp/figures/shapenet-comparison.pdf",
+            "alt": "ShapeNet airplane samples from Original FM, Minibatch OT, EqFM, and OGPP at 40 and 200 inference steps.",
+            "caption": "Airplane generation at 40 and 200 steps. For each OGPP sample, the comparison retrieves the closest generated sample from each baseline under Chamfer distance."
+          }
+        ]
+      },
+      {
+        "id": "normals",
+        "title": "Surface normals from motion",
+        "subtitle": "The trajectory carries both a point and its orientation.",
+        "paragraphs": [
+          "During generation, particles follow the learned velocity field from noise to the surface. At the final time, normalizing the predicted velocity gives a surface normal. The model transports only 3D positions; it does not need a separate 6D position-normal state or a PCA normal-estimation stage."
+        ],
+        "figures": [
+          {
+            "src": "/ogpp/figures/normal-generation.png",
+            "original": "/ogpp/figures/normal-generation.pdf",
+            "alt": "Four stages of airplane generation show an initially disordered point cloud becoming a coherent shape with green normal-direction segments.",
+            "caption": "Green segments show velocity directions during a 200-step generation process. At the terminal frame, these directions become the surface normals."
+          }
+        ]
+      },
+      {
+        "id": "comparisons",
+        "title": "Detailed surfaces from a 3D flow",
+        "subtitle": "Single-shape encoding preserves thin structures and complex topology.",
+        "paragraphs": [
+          "For single-shape encoding, a model is trained on each Thingi10k geometry. Sampling 256 batches of 2,048 points with normals provides about 500K points for Screened Poisson reconstruction. On the Coral Cuff example, OGPP produces reconstruction quality comparable to the 6D Geometry Distributions baseline while keeping the flow state in 3D."
+        ],
+        "figures": [
+          {
+            "src": "/ogpp/figures/coral-comparison.png",
+            "original": "/ogpp/figures/coral-comparison.pdf",
+            "alt": "Coral Cuff comparison showing point samples, normal-colored points, and reconstructed meshes for Geometry Distributions in 3D and 6D, generalized VP, OGPP, and ground truth.",
+            "caption": "Coral Cuff: generated samples, normal-colored point clouds, and Screened Poisson reconstructions. OGPP retains thin structures without explicitly generating 6D position-normal pairs."
+          },
+          {
+            "src": "/ogpp/figures/single-shape.png",
+            "original": "/ogpp/figures/single-shape.pdf",
+            "alt": "Five complex Thingi10k objects, with points colored by predicted normals on the left and reconstructed surfaces on the right.",
+            "caption": "Additional single-shape results. Left: generated points colored by their predicted normal direction. Right: surfaces reconstructed with Screened Poisson."
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Paper and supplementary material",
+        "url": "https://arxiv.org/abs/2605.02222"
+      },
+      {
+        "label": "Original figure sources (CC BY 4.0)",
+        "url": "https://arxiv.org/src/2605.02222v1"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/swang3081/OGPP"
+      }
+    ]
   }
 }

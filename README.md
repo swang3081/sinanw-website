@@ -1,21 +1,24 @@
 # Sinan Wang's websites
 
-The original Carrd designs, migrated to GitHub Pages. The homepage, Gallery,
-HamWave, OGPP, VPFM, and EVM retain their original content, CSS, responsive
-breakpoints, images, backgrounds, animations, and YouTube embeds.
+网站源代码统一维护在 [swang3081/sinanw-website](https://github.com/swang3081/sinanw-website)。
+个人主页和 Gallery 保留原 Carrd 设计；HamWave、OGPP、VPFM、EVM 使用与
+[EPIC](https://swang3081.github.io/EPIC/) 一致的字体、配色、导航和论文展示布局。
 
-| Website | GitHub Pages preview | Existing domain |
+| 页面 | 主站内路径 | 独立项目页的目标规范地址 |
 | --- | --- | --- |
-| Homepage | https://swang3081.github.io/ | https://sinanw.com/ |
-| Gallery | https://swang3081.github.io/#gallery | https://sinanw.com/#gallery |
-| HamWave | https://swang3081.github.io/hamwave/ | https://hamwave.sinanw.com/ |
-| OGPP | https://swang3081.github.io/ogpp/ | https://ogpp.sinanw.com/ |
-| VPFM | https://swang3081.github.io/vpfm/ | https://vpfm.sinanw.com/ |
-| EVM | https://swang3081.github.io/evm/ | https://evm.sinanw.com/ |
+| Homepage | https://sinanw.com/ | — |
+| Gallery | https://sinanw.com/#gallery | — |
+| HamWave | https://sinanw.com/hamwave/ | https://hamwave.sinanw.com/ |
+| OGPP | https://sinanw.com/ogpp/ | https://ogpp.sinanw.com/ |
+| VPFM | https://sinanw.com/vpfm/ | https://vpfm.sinanw.com/ |
+| EVM | https://sinanw.com/evm/ | https://evm.sinanw.com/ |
 
-## 日常更新
+四个子域名的部署配置已纳入本仓库；是否完成 DNS 切换与 HTTPS 签发，需要以实际
+部署状态和访问检查为准。上表不代表这些迁移步骤已经完成。
 
-只需要 Python 3.10+，无第三方构建依赖。无需 Carrd 或 Node.js。
+## 日常修改与预览
+
+需要 Python 3.10+，构建和检查不依赖第三方 Python 包，也不需要 Node.js。
 
 ```sh
 python scripts/build.py
@@ -23,26 +26,35 @@ python scripts/check.py
 python -m http.server 4173 --bind 127.0.0.1 --directory dist
 ```
 
-打开 http://127.0.0.1:4173/ 预览。提交到 `main` 后，GitHub Actions 自动构建并发布。
-Pull request 只构建、检查，不部署。
+打开 http://127.0.0.1:4173/ 预览。修改结构或媒体后，检查桌面与手机布局、导航、
+图片原图链接、YouTube 播放器和 BibTeX 复制按钮。不要提交 `dist/`、验证截图、日志或凭据。
 
-- `src/data/home.json`：主页介绍、Gallery 说明和论文数据。
-- `src/data/{hamwave,ogpp,vpfm,evm}.json`：对应项目页的标题、作者、摘要、BibTeX。
-- `src/pages/*.html`：页面结构、项目页按钮与视频地址。
-- `src/components/publication.html`：主页论文共用的排版组件。
-- `public/styles/*.css`：保留的原站 CSS。
-- `public/scripts/*.js`：保留的原站响应式、Gallery 和动画运行代码。
-- `public/assets/`、`public/<project>/assets/`：全部本地图片和背景。
-- `migration/original/`：2026-12-13 的原始 HTML 快照，用于追溯和对比。
-- `migration/assets.json`：33 个原站资源的来源、大小和 SHA-256。
+| 文件 | 用途 |
+| --- | --- |
+| `src/data/home.json` | 个人介绍、Gallery 和主页论文列表 |
+| `src/components/publication.html` | 主页论文的共用组件 |
+| `src/data/{hamwave,ogpp,vpfm,evm}.json` | 项目页的文字与结构化内容 |
+| `src/pages/project.html` | 四个项目共用的页面模板 |
+| `scripts/project_pages.py` | 将项目 JSON 渲染为页面内容 |
+| `public/styles/project.css` | EPIC 风格的共用样式与响应式规则 |
+| `public/scripts/project.js` | 项目导航与 BibTeX 复制交互 |
+| `public/<project>/figures/` | 论文图的无损 PNG 预览和原始 PDF |
+| `scripts/export_project.py` | 导出单个项目供独立子域名部署 |
+| `deployment/project-page.yml` | 独立项目仓库使用的 Actions 工作流模板 |
 
-`texts` 中的键对应原站元素 ID；字段值允许 HTML，以保留原来的链接、加粗和换行。
-例如，主页 `text17` 是个人简介，`text02` 是姓名标题。
-项目页 `text06` 是标题、`text05` 是作者、`text07` 是摘要、`text01` 是 BibTeX。
+项目 JSON 的 `texts` 保留原标题（`text06`）、会议（`text02`）、摘要（`text07`）
+和 BibTeX（`text01`）。新 `project` 对象包含 `authors`、`affiliations`、`links`、
+`youtube`、`hero`、`stats`、`sections` 等字段。修改作者区时编辑 `project.authors`；
+旧 `texts.text05` 仅保留迁移记录。新增结果图放入 `sections[].figures`，提供
+`src`、`original`、`alt`、`caption`，可指定尺寸和 `layout: "narrow"`。
 
-### 添加论文
+论文图片从 arXiv 源文件提取，点击预览可打开原始 PDF。素材来源、尺寸和处理方式见
+[项目媒体记录](docs/project-media.md)。YouTube 使用既有视频嵌入，未重新压缩视频。
 
-在 `src/data/home.json` 的 `publications` 开头加入一条数据即可，`layout` 可以省略：
+### 添加主页论文
+
+在 `src/data/home.json` 的 `publications` 开头添加一项，沿用 publication 组件。
+新论文可以省略 `layout`；已有论文的 `layout` 用于保持原来的排版。
 
 ```json
 {
@@ -51,47 +63,60 @@ Pull request 只构建、检查，不部署。
   "venue_html": "<em>Conference 2027</em>",
   "thumbnail": "assets/images/new-paper.jpg",
   "thumbnail_alt": "Paper teaser",
-  "links": [
-    { "label": "webpage", "url": "https://example.com/" },
-    { "label": "paper", "url": "https://example.com/paper.pdf" }
-  ]
+  "links": [{ "label": "webpage", "url": "https://example.com/" }]
 }
 ```
 
-图片放到 `public/assets/images/`。原有论文的 `layout` 保存旧元素 ID，用于精确保留旧样式；
-新论文不需要手动分配这些 ID。新增内容后运行构建和检查，并在桌面/手机宽度预览。
+给 Codex / Claude 的示例指令：
 
-### 给 Codex / Claude 的示例指令
+> 修改 `swang3081/sinanw-website` 的 `src/data/hamwave.json`，更新项目介绍或结果图。
+> 保持现有项目页风格，运行 build/check，检查桌面和手机布局，再发布相应项目。
 
-> 帮我把这篇论文添加到主页 Selected Publications 最上方。修改 home.json，
-> 保存 teaser，使用现有 publication 组件，保持样式不变。构建并检查桌面和手机端。
+## 发布与仓库分工
 
-## 迁移范围与域名
+`sinanw-website` 是唯一内容源。推送到它的 `main` 会自动构建、检查并发布个人主页、
+Gallery 和 `/hamwave/` 等主站内路径。Pull request 只构建和检查，不部署。
 
-这次只发布 GitHub Pages 默认域名，未修改 Squarespace DNS 或 Carrd 站点。
-页面标题保持原样，canonical 仍指向现有自定义域名，避免预览副本竞争搜索收录。
-站内项目链接指向新的 `/hamwave/` 等路径；分享缩略图也使用 GitHub Pages 本地资源。
-Google Fonts 和 YouTube 继续使用原来的外部服务，页面图片、背景与运行代码不依赖 Carrd。
-
-后续切换 `sinanw.com` 时，先在 GitHub Pages 配置并验证自定义域名，再修改 DNS。
-**同一个 GitHub Pages 站点不能分别绑定这四个独立项目子域名。** 如果要让各子域名继续
-独立访问，应为四个项目分别建立 Pages 仓库并配置各自的 CNAME；也可配置域名跳转到
-主页仓库下的项目路径。当前阶段保留现有子域名服务。
-
-这次修复了原站 Email 链接（由错误的 HTTPS 地址改为 `mailto:`）；可见文字和布局未改变。
-
-## 验证迁移
+四个子域名各使用一个部署仓库：`hamwave-project-page`、`ogpp-project-page`、
+`vpfm-project-page`、`evm-project-page`，均位于 `swang3081` 下。它们的 Actions
+检出中央仓库的 `main`，构建后只导出对应项目；日常内容应修改中央仓库。
 
 ```sh
-python scripts/build.py
-python scripts/check.py --fidelity
+# 首次准备四个部署仓库、工作流和 Pages 设置
+python scripts/publish_projects.py --setup
+
+# 中央仓库的新版本进入 main 后，发布四个子域名
+python scripts/publish_projects.py --publish
+
+# 也可只发布或检查一个项目
+python scripts/publish_projects.py --publish hamwave
+python scripts/publish_projects.py --status
+
+# 证书已就绪后开启 HTTPS 强制跳转
+python scripts/publish_projects.py --enforce-https
 ```
 
-`--fidelity` 对照迁移快照验证五个页面的完整 body DOM（允许站内链接和 Email 修复）、
-原始 CSS、原始 JavaScript、以及所有资源 SHA-256。以后有意更新内容后，此历史一致性
-检查可以失败；日常 CI 使用不带 `--fidelity` 的资源和结构检查。
+发布脚本使用当前 Git 凭据进行 GitHub API 操作，不需要另存长期 token 或增加部署
+secret。子仓库工作流通过 GitHub 自带的短期令牌发布；`--status` 用于检查实际状态。
 
-`scripts/import_carrd.py` 仅供迁移追溯，依赖 requests 和 beautifulsoup4，**日常不要运行**，
-否则会覆盖已经编辑的内容。
+子域名迁移需要先准备相应 Pages 站点，再把 Squarespace 中同名的旧 Carrd A 记录
+替换为指向 `swang3081.github.io` 的 CNAME。逐个验证 DNS、证书和 HTTPS 访问；
+不要把“工作流成功”视为域名切换已完成。
+
+[EPIC 的源仓库](https://github.com/swang3081/EPIC) 独立维护，本次改版不修改它。
+中央仓库应继续命名为 `sinanw-website`：恢复为 `swang3081.github.io` 并绑定
+`sinanw.com` 会让其他项目继承用户站点域名，再次改变 EPIC 的访问路径。
+
+## 迁移基线与质量检查
+
+原 Carrd 的 `public/styles/{home,hamwave,ogpp,vpfm,evm}.css`、对应旧脚本、
+原始媒体和旧页面模板仍保留。项目新版使用独立的共用样式，不覆盖迁移基线。
+`migration/original/` 不可修改；`migration/assets.json` 记录原媒体的来源和哈希。
+
+日常必须运行 `python scripts/build.py` 和 `python scripts/check.py`。检查覆盖本地资源、
+重复 ID、项目导航、可访问媒体、原图链接，以及摘要和 BibTeX 的完整性。
+`python scripts/check.py --fidelity` 是历史迁移对照：本次主动改版后，项目页 DOM
+与 Carrd 不同属于预期，不应据此撤销新版。不要为普通更新运行
+`scripts/import_carrd.py`，它会覆盖源数据。
 
 Copyright © Sinan Wang. Existing content and media retain their original rights.

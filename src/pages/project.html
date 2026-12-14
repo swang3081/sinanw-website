@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:url" content="{{canonical}}">
+  <meta property="og:image" content="{{share_image}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="{{canonical}}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=STIX+Two+Text:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles/project.css">
+  <script defer src="/scripts/project.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#overview">Skip to research</a>
+<nav aria-label="Project sections">
+  <div class="wrap">
+    <a class="brand" href="#top">{{acronym}}</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="project-links">Sections <span aria-hidden="true">⌄</span></button>
+    <div class="links" id="project-links">{{nav_links}}</div>
+  </div>
+</nav>
+<header class="wrap" id="top">
+  <h1>{{title}}</h1>
+  <p class="venue">{{venue}}</p>
+  <hr class="rule">
+  <div class="authors">{{authors}}</div>
+  <div class="affil">{{affiliations}}</div>
+  {{author_note}}
+  <div class="buttons">{{buttons}}</div>
+</header>
+<main>
+  <section id="overview" aria-label="Research overview">
+    <div class="wrap">{{hero}}{{stats}}</div>
+  </section>
+  <section id="abstract">
+    <div class="wrap">
+      <h2>Abstract</h2>
+      <div class="tldr"><b>TL;DR</b>: {{tldr}}</div>
+      <p class="abstract">{{abstract}}</p>
+    </div>
+  </section>
+  {{sections}}
+  <section id="video">
+    <div class="wrap">
+      <h2>Video</h2>
+      <p class="sub">See the method and results in motion.</p>
+      <div class="video-player">
+        <iframe src="https://www.youtube-nocookie.com/embed/{{video_id}}?rel=0" title="{{video_title}}"
+          loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+      <p class="video-link"><a href="https://www.youtube.com/watch?v={{video_id}}">Watch on YouTube ↗</a></p>
+      {{press}}
+    </div>
+  </section>
+  <section id="bibtex">
+    <div class="wrap">
+      <div class="citation-heading"><h2>BibTeX</h2><button class="copy-button" type="button" data-copy="citation">Copy citation</button></div>
+      <pre><code id="citation">{{bibtex}}</code></pre>
+      <p class="copy-status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap"><a href="https://sinanw.com/">Sinan Wang</a> · <a href="{{paper_url}}">Read the paper</a> · <a href="#top">Back to top ↑</a></div>
+</footer>
+</body>
+</html>

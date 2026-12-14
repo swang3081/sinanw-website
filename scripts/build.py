@@ -4,11 +4,12 @@ import html
 import json
 import re
 import shutil
+from project_pages import values as project_values
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 SITES = ('home', 'hamwave', 'ogpp', 'vpfm', 'evm')
-SITE_URL = 'https://swang3081.github.io'
+SITE_URL = 'https://sinanw.com'
 
 
 def render(template, values):
@@ -55,7 +56,11 @@ def build():
         values = {'site_url': SITE_URL, **{f'text.{key}': value for key, value in data['texts'].items()}}
         if name == 'home':
             values['publications'] = ''.join(publication(item, i) for i, item in enumerate(data['publications']))
-        output = render((ROOT / 'src/pages' / f'{name}.html').read_text(encoding='utf-8'), values)
+        template = f'{name}.html'
+        if name != 'home' and 'project' in data:
+            template = 'project.html'
+            values.update(project_values(name, data))
+        output = render((ROOT / 'src/pages' / template).read_text(encoding='utf-8'), values)
         path = DIST / ('' if name == 'home' else name) / 'index.html'
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(output, encoding='utf-8')

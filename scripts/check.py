@@ -50,6 +50,137 @@ class Document(HTMLParser):
             self.body.append(('text', data))
 
 
+class ProjectDocument(HTMLParser):
+    """Collect element attributes and visible text without changing fidelity parsing."""
+
+    VOID_TAGS = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input',
+                 'link', 'meta', 'param', 'source', 'track', 'wbr'}
+
+    def __init__(self, source):
+        super().__init__(convert_charrefs=True)
+        self.elements = []
+        self.stack = []
+        self.feed(source)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        element = {'tag': tag, 'attrs': dict(attrs), 'text': []}
+        self.elements.append(element)
+        if tag == 'br':
+            self.handle_data('\n')
+        if tag not in self.VOID_TAGS:
+            self.stack.append(element)
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        if tag not in self.VOID_TAGS:
+            self.handle_endtag(tag)
+
+    def handle_endtag(self, tag):
+        for index in range(len(self.stack) - 1, -1, -1):
+            if self.stack[index]['tag'] == tag:
+                del self.stack[index:]
+                break
+
+    def handle_data(self, data):
+        for element in self.stack:
+            element['text'].append(data)
+
+
+def normalized_text(value):
+    return ' '.join(value.split())
+
+
+def normalized_html(value):
+    document = ProjectDocument('<div>' + value + '</div>')
+    return normalized_text(''.join(document.elements[0]['text']))
+
+
+def check_project(file, source, data, failures):
+    """Protect navigation, media accessibility, and retained research content."""
+    name = file.relative_to(DIST)
+    project = data['project']
+    document = ProjectDocument(source)
+    elements = document.elements
+    ids = [element['attrs']['id'] for element in elements if 'id' in element['attrs']]
+    shared_ids = {'top', 'project-links', 'overview', 'abstract', 'video', 'bibtex', 'citation'}
+    section_ids = [section.get('id') for section in project.get('sections', [])]
+    valid_ids = []
+    for ident in section_ids:
+        if not isinstance(ident, str) or not re.fullmatch(r'[a-z][a-z0-9-]*', ident):
+            failures.append(f'Invalid project section ID: {name} -> {ident!r}')
+        else:
+            valid_ids.append(ident)
+            if ident in shared_ids:
+                failures.append(f'Project section ID conflicts with shared markup: {name} -> {ident}')
+    if len(valid_ids) != len(set(valid_ids)):
+        failures.append(f'Duplicate project section IDs in source data: {name}')
+    for ident in shared_ids | set(valid_ids):
+        if ids.count(ident) != 1:
+            failures.append(f'Expected exactly one project target: {name} -> #{ident}')
+
+    for element in elements:
+        attrs = element['attrs']
+        href = attrs.get('href', '')
+        parsed = urlsplit(href)
+        if parsed.fragment and not (parsed.scheme or parsed.netloc or parsed.path or parsed.query):
+            if unquote(parsed.fragment) not in ids:
+                failures.append(f'Missing project anchor: {name} -> {href}')
+        for attribute in ('aria-controls', 'data-copy'):
+            if attribute in attrs:
+                targets = (attrs[attribute] or '').split()
+                if not targets or any(target not in ids for target in targets):
+                    failures.append(f'Missing {attribute} target: {name} -> {attrs[attribute]!r}')
+
+    headings = [element for element in elements if element['tag'] == 'h1']
+    if len(headings) != 1 or not normalized_text(''.join(headings[0]['text'])):
+        failures.append(f'Project page must have one nonempty h1: {name}')
+
+    frames = [element['attrs'] for element in elements if element['tag'] == 'iframe']
+    video = project.get('youtube', {})
+    if len(frames) != 1:
+        failures.append(f'Project page must have one YouTube iframe: {name}')
+    else:
+        frame = frames[0]
+        url = urlsplit(frame.get('src', ''))
+        if (url.scheme != 'https' or url.netloc != 'www.youtube-nocookie.com'
+                or url.path != '/embed/' + video.get('id', '')
+                or not re.fullmatch(r'[A-Za-z0-9_-]{11}', video.get('id', ''))):
+            failures.append(f'Incorrect project YouTube embed: {name} -> {frame.get("src")}')
+        if (not (frame.get('title') or '').strip()
+                or frame['title'] != video.get('title')):
+            failures.append(f'Missing or incorrect project video title: {name}')
+
+    images = [element['attrs'] for element in elements if element['tag'] == 'img']
+    for image in images:
+        if not (image.get('alt') or '').strip():
+            failures.append(f'Missing project image alt text: {name} -> {image.get("src")}')
+        if any(not re.fullmatch(r'[1-9][0-9]*', image.get(dimension) or '')
+               for dimension in ('width', 'height')):
+            failures.append(f'Missing positive image dimensions: {name} -> {image.get("src")}')
+    figures = [project['hero']] + [figure for section in project.get('sections', [])
+                                  for figure in section.get('figures', [])]
+    image_sources = {image.get('src') for image in images}
+    links = {element['attrs'].get('href') for element in elements if element['tag'] == 'a'}
+    for figure in figures:
+        if figure['src'] not in image_sources:
+            failures.append(f'Configured project figure was not rendered: {name} -> {figure["src"]}')
+        original = figure.get('original', figure['src'])
+        if original not in links:
+            failures.append(f'Missing full-resolution figure link: {name} -> {original}')
+        # Local image and original file existence is covered by the resource checks below.
+
+    abstracts = [element for element in elements
+                 if 'abstract' in (element['attrs'].get('class') or '').split()]
+    citations = [element for element in elements if element['attrs'].get('id') == 'citation']
+    for label, matches, expected in (
+            ('abstract', abstracts, data['texts']['text07']),
+            ('BibTeX', citations, data['texts']['text01'])):
+        if (len(matches) != 1
+                or normalized_text(''.join(matches[0]['text'])) != normalized_html(expected)):
+            failures.append(f'Project {label} differs from source text: {name}')
+
+
 def migrated_original(source):
     source = source.replace('href="https://sinanwang142@gmail.com"', 'href="mailto:sinanwang142@gmail.com"')
     for site in SITES:
@@ -62,9 +193,19 @@ def migrated_original(source):
 def check(fidelity=False):
     failures = []
     count = 0
+    projects = {}
+    for site in SITES:
+        data = json.loads((ROOT / 'src/data' / f'{site}.json').read_text(encoding='utf-8'))
+        if 'project' in data:
+            page = DIST / ('' if site == 'home' else site) / 'index.html'
+            projects[page] = data
+            if not page.is_file():
+                failures.append(f'Missing project page: {page.relative_to(DIST)}')
     for file in DIST.rglob('*.html'):
         source = file.read_text(encoding='utf-8')
         doc = Document(source)
+        if file in projects:
+            check_project(file, source, projects[file], failures)
         if len(doc.ids) != len(set(doc.ids)):
             failures.append(f'Duplicate IDs: {file}')
         if re.search(r'\{\{[a-zA-Z0-9_.]+\}\}', source):
@@ -105,6 +246,7 @@ def check(fidelity=False):
     if failures:
         raise SystemExit('\n'.join(failures))
     print(f'PASS: {len(SITES)} sites, Gallery, {count} local references, unique IDs, complete assets' +
+          (f'; {len(projects)} project pages retain content, navigation, and accessible media' if projects else '') +
           ('; all original body DOM, CSS, runtimes and asset hashes match' if fidelity else ''))
 
 

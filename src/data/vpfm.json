@@ -10,5 +10,142 @@
     "text04": "Video",
     "text03": "BibTeX",
     "text01": "<span class=\"p\"><code>@article{wang2025vortex,<br /> title={Fluid Simulation on Vortex Particle Flow Maps},<br /> author={Wang, Sinan and Zhou, Junwei and Feng, Fan and Li, Zhiqi and Sun, Yuchen and Chen, Duowen and Turk, Greg and Zhu, Bo},<br /> journal={ACM Transactions on Graphics (TOG)},<br /> volume={44},<br /> number={4},<br /> pages={1--24},<br /> year={2025},<br /> publisher={ACM New York, NY, USA}<br /> }</code></span>"
+  },
+  "project": {
+    "acronym": "VPFM",
+    "description": "Vortex particle flow maps preserve complex vortical motion over long trajectories, with evolved Hessians and solid boundary treatment for incompressible flow.",
+    "tldr": "Carry vorticity on particle flow maps, evolve their Hessians, and reconstruct velocity on a grid. Longer flow maps preserve fine vortical motion while supporting static and moving solid boundaries.",
+    "authors": [
+      { "name": "Sinan Wang", "url": "https://sinanw.com/", "affiliations": ["1"] },
+      { "name": "Junwei Zhou", "url": "https://zjw49246.github.io/website/", "affiliations": ["2"] },
+      { "name": "Fan Feng", "url": "https://sking8.github.io/", "affiliations": ["3"] },
+      { "name": "Zhiqi Li", "url": "https://zhiqili-cg.github.io/", "affiliations": ["1"] },
+      { "name": "Yuchen Sun", "url": "https://yuchen-sun-cg.github.io/", "affiliations": ["1"] },
+      { "name": "Duowen Chen", "url": "https://cdwj.github.io/", "affiliations": ["1"] },
+      { "name": "Greg Turk", "url": "https://faculty.cc.gatech.edu/~turk/", "affiliations": ["1"] },
+      { "name": "Bo Zhu", "url": "https://faculty.cc.gatech.edu/~bozhu/", "affiliations": ["1"] }
+    ],
+    "affiliations": [
+      { "id": "1", "name": "Georgia Institute of Technology" },
+      { "id": "2", "name": "University of Michigan Ann Arbor" },
+      { "id": "3", "name": "Dartmouth College" }
+    ],
+    "links": {
+      "paper": "https://arxiv.org/pdf/2505.21946",
+      "arxiv": "https://arxiv.org/abs/2505.21946",
+      "code": "https://github.com/pfm-gatech/VPFM"
+    },
+    "youtube": {
+      "id": "8DukQvmr2EI",
+      "title": "Fluid Simulation on Vortex Particle Flow Maps — SIGGRAPH 2025"
+    },
+    "hero": {
+      "src": "/vpfm/figures/teaser.png",
+      "original": "/vpfm/figures/teaser.pdf",
+      "alt": "Bubbles reveal vortical flow around a swimming plesiosaur, the head of David, and a rotating propeller.",
+      "caption": "Complex vortical motion around a swimming plesiosaur, Michelangelo’s David, and a rotating propeller. Bubbles visualize the simulated fluid flow."
+    },
+    "stats": [
+      { "value": "3–12×", "label": "longer flow maps in the paper’s benchmarks" },
+      { "value": "7 leaps", "label": "with separate vortex rings in the extended 3D domain" },
+      { "value": "613 s", "label": "of vortex separation in the 2D leapfrog benchmark" },
+      { "value": "30 steps", "label": "per flow map in the moving-solid examples" }
+    ],
+    "sections": [
+      {
+        "id": "results",
+        "title": "Vortical flows around moving solids",
+        "subtitle": "Detailed wakes and turbulence from flapping flippers and rotating propellers.",
+        "paragraphs": [
+          "VPFM transports vorticity and flow-map quantities on moving particles, while a background grid reconstructs velocity. The following examples use a flow-map length of 30 steps with moving solid boundaries."
+        ],
+        "figures": [
+          {
+            "src": "/vpfm/figures/plesiosaur.png",
+            "original": "/vpfm/figures/plesiosaur.pdf",
+            "alt": "Vorticity and bubble visualizations of a plesiosaur swimming, shown from the side and above.",
+            "caption": "A plesiosaur flaps its four flippers in an incoming flow. Vorticity is shown at the upper left; bubbles emitted near the flippers reveal the evolving wake in side and top views."
+          },
+          {
+            "src": "/vpfm/figures/propeller.png",
+            "original": "/vpfm/figures/propeller.pdf",
+            "alt": "Counterclockwise and clockwise propeller rotation compared using vorticity and bubble renderings.",
+            "caption": "Changing the propeller’s rotation changes the wake: counterclockwise rotation produces helical tip vortices, while clockwise rotation produces a turbulent pattern. The top row shows vorticity; the bottom row shows bubbles."
+          }
+        ]
+      },
+      {
+        "id": "method",
+        "title": "Vorticity on particle flow maps",
+        "subtitle": "A hybrid particle–grid representation with higher-order flow-map evolution.",
+        "cards": [
+          {
+            "title": "Transport vorticity",
+            "text": "Particles carry vorticity along their trajectories. Flow-map Jacobians account for vortex stretching, while the grid supplies efficient velocity reconstruction."
+          },
+          {
+            "title": "Evolve the Hessian",
+            "text": "Evolving the flow-map Hessian on particles improves the vorticity-gradient estimate used in particle-to-grid transfer, helping preserve coherent structures over long maps."
+          },
+          {
+            "title": "Separate time scales",
+            "text": "An adaptive scheme uses a long flow map for vorticity and a shorter segment for higher-order quantities, limiting distortion without frequent full reinitialization."
+          }
+        ],
+        "figures": [
+          {
+            "src": "/vpfm/figures/particle-flow-map.png",
+            "original": "/vpfm/figures/particle-flow-map.pdf",
+            "alt": "Particle trajectories and grid transfers, with a full flow map on the left and segmented adaptive evolution on the right.",
+            "caption": "Particle trajectories connect grid-to-particle initialization to particle-to-grid transfer. Blue marks particles, yellow marks grid vorticity, and green marks grid velocity. The right panel separates the full trajectory into connected segments for adaptive evolution."
+          }
+        ]
+      },
+      {
+        "id": "comparisons",
+        "title": "Preserving vortex structures",
+        "subtitle": "Long-term leapfrogging motion and smoother vortex tubes.",
+        "paragraphs": [
+          "In the 3D leapfrog comparison, each flow-map method uses its selected map length. VPFM keeps the rings separate until they reach the boundary of the comparison domain. An extended-domain run with the same spatial resolution completes seven leaps without merging.",
+          "The trefoil experiment isolates the Hessian treatment: at a shared flow-map length of 40 steps, evolving the Hessian produces smoother tubes and rings than interpolating it."
+        ],
+        "figures": [
+          {
+            "src": "/vpfm/figures/leapfrog-comparison.png",
+            "original": "/vpfm/figures/leapfrog-comparison.pdf",
+            "alt": "Seven methods compared across six stages of the 3D leapfrog experiment, with VPFM preserving two separate rings in the bottom row.",
+            "caption": "3D leapfrog comparison in the shorter domain. VPFM maintains two separate rings as they reach the right boundary; the other methods merge the rings after at most five leaps. Adding the evolved Hessian also improves PFM."
+          },
+          {
+            "src": "/vpfm/figures/evolved-hessian.png",
+            "original": "/vpfm/figures/evolved-hessian.pdf",
+            "alt": "Trefoil-knot simulation comparing interpolated Hessians above with evolved Hessians below, including close-ups of vortex tubes.",
+            "caption": "Trefoil-knot side views at a flow-map length of 40 steps. The evolved Hessian keeps vortex tubes smoother than Hessian interpolation; the insets show the local differences."
+          }
+        ]
+      },
+      {
+        "id": "boundaries",
+        "title": "Solid boundary treatment",
+        "subtitle": "Cut-cell no-through conditions and an approximate no-slip treatment.",
+        "paragraphs": [
+          "A cut-cell velocity reconstruction handles solid geometry without the stair-stepping artifacts of voxelized boundaries. A simplified Brinkmann penalization adds approximate no-slip behavior with a single velocity reconstruction per step."
+        ],
+        "figures": [
+          {
+            "src": "/vpfm/figures/cut-cell-boundary.png",
+            "original": "/vpfm/figures/cut-cell-boundary.pdf",
+            "alt": "A vortex ring passes a sphere, comparing angular voxelized results above with smoother cut-cell results below.",
+            "caption": "A vortex ring passes a static ball. The voxelized treatment produces angular patterns; the cut-cell treatment preserves a smoother, more circular ring. Insets show back views."
+          }
+        ]
+      }
+    ],
+    "sources": [
+      { "label": "Paper and source figures", "url": "https://arxiv.org/abs/2505.21946" },
+      { "label": "ACM Transactions on Graphics", "url": "https://doi.org/10.1145/3731198" },
+      { "label": "Technical Papers Trailer", "url": "https://www.youtube.com/watch?v=HfHC0wNYry8" },
+      { "label": "2-Minute Papers", "url": "https://www.youtube.com/watch?v=rRMlhHDCNr0" }
+    ]
   }
 }

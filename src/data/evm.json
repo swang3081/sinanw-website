@@ -9,5 +9,244 @@
     "text04": "Video",
     "text03": "BibTeX",
     "text01": "<span class=\"p\"><code>@article{wang2024eulerian,<br /> title={An Eulerian Vortex Method on Flow Maps},<br /> author={Wang, Sinan and Deng, Yitong and Deng, Molin and Yu, Hong-Xing and Zhou, Junwei and Chen, Duowen and Komura, Taku and Wu, Jiajun and Zhu, Bo},<br /> journal={ACM Transactions on Graphics (TOG)},<br /> volume={43},<br /> number={6},<br /> pages={1--14},<br /> year={2024},<br /> publisher={ACM New York, NY, USA}<br /> }</code></span>"
+  },
+  "project": {
+    "acronym": "EVM",
+    "description": "An Eulerian vortex method uses flow maps, bi-directional marching, and a coupled Poisson solve to simulate complex incompressible vortical motion and solid–fluid interactions.",
+    "tldr": "Transport vorticity as a line element on flow maps, then reconstruct velocity with a boundary-aware Poisson solve. Bi-directional marching preserves vortical detail on an Eulerian grid.",
+    "authors": [
+      {
+        "name": "Sinan Wang",
+        "url": "https://sinanw.com/",
+        "affiliations": [
+          "1",
+          "2"
+        ]
+      },
+      {
+        "name": "Yitong Deng",
+        "url": "https://yitongdeng.github.io/",
+        "affiliations": [
+          "3"
+        ]
+      },
+      {
+        "name": "Molin Deng",
+        "url": "https://molin7.vercel.app/",
+        "affiliations": [
+          "1"
+        ]
+      },
+      {
+        "name": "Hong-Xing Yu",
+        "url": "https://kovenyu.com/",
+        "affiliations": [
+          "3"
+        ]
+      },
+      {
+        "name": "Junwei Zhou",
+        "url": "https://zjw49246.github.io/website/",
+        "affiliations": [
+          "4",
+          "5"
+        ]
+      },
+      {
+        "name": "Duowen Chen",
+        "url": "https://cdwj.github.io/",
+        "affiliations": [
+          "1"
+        ]
+      },
+      {
+        "name": "Taku Komura",
+        "url": "https://hku-cg.github.io/author/taku-komura/",
+        "affiliations": [
+          "2"
+        ]
+      },
+      {
+        "name": "Jiajun Wu",
+        "url": "https://jiajunwu.com/",
+        "affiliations": [
+          "3"
+        ]
+      },
+      {
+        "name": "Bo Zhu",
+        "url": "https://faculty.cc.gatech.edu/~bozhu/",
+        "affiliations": [
+          "1"
+        ]
+      }
+    ],
+    "affiliations": [
+      {
+        "id": "1",
+        "name": "Georgia Institute of Technology"
+      },
+      {
+        "id": "2",
+        "name": "The University of Hong Kong"
+      },
+      {
+        "id": "3",
+        "name": "Stanford University"
+      },
+      {
+        "id": "4",
+        "name": "Purdue University"
+      },
+      {
+        "id": "5",
+        "name": "University of Michigan"
+      }
+    ],
+    "links": {
+      "paper": "https://arxiv.org/pdf/2409.06201",
+      "arxiv": "https://arxiv.org/abs/2409.06201",
+      "code": "https://github.com/swang3081/An-Eulerian-Vortex-Method-on-Flow-Maps"
+    },
+    "youtube": {
+      "id": "okVnD-rCYrw",
+      "title": "An Eulerian Vortex Method on Flow Maps — SIGGRAPH Asia 2024"
+    },
+    "hero": {
+      "src": "/evm/figures/delta-wing.png",
+      "original": "/evm/figures/delta-wing.pdf",
+      "alt": "Turbulent flow around a delta wing, visualized with colored smoke and vorticity at several times.",
+      "caption": "Turbulent flow around a delta wing at a 20° angle of attack with zero viscosity. The right panels show smoke above and vorticity below at different simulation times.",
+      "width": 2600,
+      "height": 730
+    },
+    "stats": [
+      {
+        "value": "4 leaps",
+        "label": "with separate rings in the 3D leapfrog test"
+      },
+      {
+        "value": ">2000",
+        "label": "frames preserving vortex structure in the 2D box test"
+      },
+      {
+        "value": "≈80×",
+        "label": "lower maximum vorticity divergence in the marching ablation"
+      },
+      {
+        "value": "10–20×",
+        "label": "Poisson-solve speedup in the oblique-collision and trefoil tests"
+      }
+    ],
+    "sections": [
+      {
+        "id": "results",
+        "title": "Complex vortical motion",
+        "subtitle": "Vortex shedding, collisions, and the emergence of fine-scale structures.",
+        "figures": [
+          {
+            "src": "/evm/figures/gliding-eagle.png",
+            "original": "/evm/figures/gliding-eagle.pdf",
+            "alt": "Four snapshots of vortices generated behind the wings and tail of a gliding eagle.",
+            "caption": "A gliding eagle generates vortices behind its wings and tail. The sequence shows the evolving wake on a 256 × 256 × 128 grid.",
+            "width": 2600,
+            "height": 364
+          },
+          {
+            "src": "/evm/figures/vortex-collision.png",
+            "original": "/evm/figures/vortex-collision.pdf",
+            "alt": "Two vortex rings collide head-on, expand, and form a radial pattern of secondary vortices.",
+            "caption": "Two vortex rings collide head-on and form an expanding ring, which breaks into smaller secondary vortices arranged around its circumference.",
+            "width": 2600,
+            "height": 364
+          }
+        ]
+      },
+      {
+        "id": "method",
+        "title": "Vorticity as the transported quantity",
+        "subtitle": "Flow-map advection and velocity reconstruction on a staggered Eulerian grid.",
+        "cards": [
+          {
+            "title": "Line-element transport",
+            "text": "Vorticity is transported with the flow-map equations for line elements, directly accounting for the stretching of vortex structures."
+          },
+          {
+            "title": "Bi-directional marching",
+            "text": "Forward and backward flow maps are marched together with error compensation, reducing numerical errors in vorticity advection."
+          },
+          {
+            "title": "Coupled velocity reconstruction",
+            "text": "A revised vector Poisson system couples velocity components near solid boundaries to enforce velocity–vorticity compatibility."
+          }
+        ],
+        "figures": [
+          {
+            "src": "/evm/figures/discretization.png",
+            "original": "/evm/figures/discretization.pdf",
+            "alt": "Staggered storage of vorticity on grid edges and velocity on grid faces, with discrete curl stencils.",
+            "caption": "Vorticity is stored on grid edges and velocity on grid faces. The discrete curl maps edge quantities to faces and face quantities to edges, providing the operators used in velocity reconstruction.",
+            "width": 2600,
+            "height": 1088
+          }
+        ]
+      },
+      {
+        "id": "comparisons",
+        "title": "Vortex preservation and numerical accuracy",
+        "subtitle": "Benchmark comparisons and an ablation of bi-directional marching.",
+        "paragraphs": [
+          "In the 3D leapfrog benchmark, EVM keeps the two vortex rings separate after the fourth leap. NFM and the streamfunction-reconstruction variant also preserve separation, while BFECC, Covector Fluids, and CF + BiMocq merge the rings before the third leap.",
+          "In the head-on collision ablation at frame 50, bi-directional marching reduces the maximum vorticity divergence from 45,538.99 to 559.98. This is a measure of numerical error: vorticity, as the curl of velocity, is divergence-free in the continuous model."
+        ],
+        "figures": [
+          {
+            "src": "/evm/figures/leapfrog-comparison.png",
+            "original": "/evm/figures/leapfrog-comparison.pdf",
+            "alt": "Six methods compared in the 3D leapfrog test; EVM, NFM, and the streamfunction variant preserve two distinct vortex rings.",
+            "caption": "3D leapfrog comparison with BFECC, Covector Fluids, CF + BiMocq, NFM, a streamfunction-based reconstruction variant, and EVM. The bottom row shows EVM preserving the two rings through the fourth leap.",
+            "width": 2600,
+            "height": 1764
+          },
+          {
+            "src": "/evm/figures/vorticity-divergence.png",
+            "original": "/evm/figures/vorticity-divergence.pdf",
+            "alt": "Vorticity and divergence visualizations comparing bi-directional marching with one-way marching in a head-on vortex collision.",
+            "caption": "Bi-directional marching substantially reduces vorticity divergence in the head-on collision test. The central panels visualize divergence; the outer panels show the corresponding vorticity fields.",
+            "width": 2600,
+            "height": 733
+          }
+        ]
+      },
+      {
+        "id": "boundaries",
+        "title": "Vortex shedding from moving boundaries",
+        "subtitle": "Solid motion drives rich fluid structures through a coupled boundary solve.",
+        "paragraphs": [
+          "The boundary-aware reconstruction treats vorticity near solid walls as coupled to the neighboring velocity components. This lets the method model the vortices generated by moving objects, including the paddle sequence below.",
+          "For the oblique-collision and trefoil benchmarks, the coupled Poisson solve is 10–20 times faster than solving the components separately. The leapfrog test has similar solve costs for both approaches; these speedups are specific to the reported solver experiments."
+        ],
+        "figures": [
+          {
+            "src": "/evm/figures/moving-paddle.png",
+            "original": "/evm/figures/moving-paddle.pdf",
+            "alt": "A moving paddle sheds vortex filaments and tubes as it follows a prescribed path inside a box.",
+            "caption": "A paddle follows a prescribed path inside a box. Vortices shed from its edges and corners develop into turbulent filaments and tubes.",
+            "width": 2600,
+            "height": 364
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Paper and source figures",
+        "url": "https://arxiv.org/abs/2409.06201"
+      },
+      {
+        "label": "ACM Transactions on Graphics",
+        "url": "https://doi.org/10.1145/3687996"
+      }
+    ]
   }
 }
