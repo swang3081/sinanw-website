@@ -13,8 +13,9 @@
 | VPFM | https://sinanw.com/vpfm/ | https://vpfm.sinanw.com/ |
 | EVM | https://sinanw.com/evm/ | https://evm.sinanw.com/ |
 
-四个子域名的部署配置已纳入本仓库；是否完成 DNS 切换与 HTTPS 签发，需要以实际
-部署状态和访问检查为准。上表不代表这些迁移步骤已经完成。
+四个项目已于 2026 年 12 月 14 日完成改版和子域名迁移。原子域名均指向 GitHub Pages，
+HTTPS 证书已签发并开启强制 HTTPS，页面和媒体访问已验证。个人主页和原 EPIC
+分享地址保持正常。
 
 ## 日常修改与预览
 
@@ -99,8 +100,9 @@ python scripts/publish_projects.py --enforce-https
 发布脚本使用当前 Git 凭据进行 GitHub API 操作，不需要另存长期 token 或增加部署
 secret。子仓库工作流通过 GitHub 自带的短期令牌发布；`--status` 用于检查实际状态。
 
-子域名迁移需要先准备相应 Pages 站点，再把 Squarespace 中同名的旧 Carrd A 记录
-替换为指向 `swang3081.github.io` 的 CNAME。逐个验证 DNS、证书和 HTTPS 访问；
+Squarespace 中 `hamwave`、`ogpp`、`vpfm`、`evm` 的旧 Carrd A 记录已替换为
+指向 `swang3081.github.io` 的 CNAME。后续日常内容更新无需修改 DNS 或域名绑定。
+若新增其他子域名，应先准备对应 Pages 站点，再修改 DNS，并验证证书和 HTTPS 访问；
 不要把“工作流成功”视为域名切换已完成。
 
 [EPIC 的源仓库](https://github.com/swang3081/EPIC) 独立维护，本次改版不修改它。
