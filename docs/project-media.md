@@ -26,14 +26,14 @@ The project and homepage list ICLR 2027 per the authors' acceptance update.
 
 | Output stem | Original PDF in `figures/` | PNG dimensions | Content |
 | --- | --- | --- | --- |
-| `realestate-24` | `vis_re10k_more_24v_nolabels.pdf` | 6 × 256 × 256 | VolSplat and LoCoSplat panels from columns 4 and 5 of rows 1, 3 and 4 |
+| `realestate-24` | `vis_re10k_more_24v_nolabels.pdf` | 6 × 256 × 256 | VolSplat and LoCoSplat panels from columns 4 and 5 of rows 1, 3 and 5 |
 | `pipeline` | `LoCoSplat_second_figure_refined-resize.pdf` | 2696 × 624 | Full pipeline |
 | `local-context` | `LoCoSplat_second_figure_refined_new.pdf` | 2220 × 560 | Local average and pointwise fusion |
 | `acid` | `vis_acid_nolabels_redrec.pdf` | 1828 × 780 | Zero-shot transfer |
 | `scannet` | `vis_scannet_nolabels_redrec.pdf` | 1828 × 1042 | Fine-tuned indoor results |
 
 Each linked PDF matches the archive byte for byte. The six slider images
-(`{terrace,kitchen,deck}-{volsplat,locosplat}.png`) match their original
+(`{terrace,kitchen,living-room}-{volsplat,locosplat}.png`) match their original
 pixels. The homepage and sharing preview `teaser.png` shows the first three
 rows of the same PDF at 1566 × 780. The two diagrams omit blank margins in
 their previews. Render ACID and ScanNet as PDF pages to respect the vertical

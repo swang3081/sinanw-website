@@ -87,9 +87,9 @@
           "after": "/locosplat/figures/kitchen-locosplat.png"
         },
         {
-          "scene": "deck chairs against a wooded hillside",
-          "before": "/locosplat/figures/deck-volsplat.png",
-          "after": "/locosplat/figures/deck-locosplat.png"
+          "scene": "a living room with a fireplace and flowers on a wooden coffee table",
+          "before": "/locosplat/figures/living-room-volsplat.png",
+          "after": "/locosplat/figures/living-room-locosplat.png"
         }
       ]
     },
