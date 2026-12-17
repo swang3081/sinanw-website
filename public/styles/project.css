@@ -96,3 +96,87 @@ footer { text-align: center; color: var(--muted); font-size: 13.5px; padding: 36
   figcaption { font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Paired renders use their native square framing on both sides of the divider. */
+.comparison { display: none; }
+.has-project-js .comparison { display: block; }
+#overview:has(.comparison) { padding-top: 16px; }
+header:has(+ main .comparison) h1 { text-wrap: balance; max-width: 1040px; font-size: clamp(29px, 4.2vw, 43px); }
+header h1 span { display: inline-block; }
+.comparison figcaption a { white-space: nowrap; }
+.comparison-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.comparison-panel {
+  --split: 50%;
+  position: relative; overflow: hidden; border-radius: 10px;
+  aspect-ratio: 1; background: var(--plum-soft); user-select: none;
+}
+.comparison-panel img { position: absolute; inset: 0; border-radius: 0; }
+.comparison-panel img + img { clip-path: inset(0 calc(100% - var(--split)) 0 0); }
+.comparison-panel input {
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0;
+  cursor: ew-resize; opacity: 0; touch-action: pan-y;
+}
+.comparison-panel:focus-within { outline: 3px solid var(--rose); outline-offset: 3px; }
+.before-label, .after-label {
+  position: absolute; top: 10px; border-radius: 5px; background: rgba(25,20,25,.77);
+  color: #fff; padding: 3px 9px; font-size: 12px; font-weight: 500;
+}
+.before-label { left: 10px; }
+.after-label { right: 10px; }
+.divider {
+  position: absolute; top: 0; bottom: 0; left: var(--split); width: 2px;
+  background: white; transform: translateX(-50%); box-shadow: 0 0 5px #0004;
+}
+.divider svg {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  width: 34px; border-radius: 50%; box-shadow: 0 1px 7px #0003;
+  background: white; stroke: var(--plum); stroke-width: 2; fill: none;
+}
+.figure-columns { display: flex; font-size: 13px; text-align: center; margin-top: 8px; }
+.figure-columns span { flex: 1; }
+.figure-columns span:nth-last-child(2) { color: var(--plum); font-weight: 600; }
+
+/* The radio group switches between complete, screen-reader friendly tables. */
+.benchmark {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 8px;
+  max-width: 860px; margin: 26px auto 12px; font-variant-numeric: tabular-nums;
+}
+.view-option { display: contents; }
+.view-option input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.view-option label {
+  border: 1px solid var(--line); border-radius: 999px; padding: 7px 17px;
+  cursor: pointer; font-size: 14px; font-weight: 500; color: var(--plum);
+}
+.view-option input:focus-visible + label { outline: 3px solid var(--rose); outline-offset: 3px; }
+.view-option label:hover { background: var(--plum-soft); }
+.view-option input:checked + label { color: white; background: var(--plum); border-color: var(--plum); }
+.view-option input:not(:checked) ~ table { display: none; }
+.benchmark table { order: 1; width: 100%; border-collapse: collapse; font-size: 15px; margin-top: 12px; }
+.benchmark th, .benchmark td { padding: 8px 14px; border-bottom: 1px solid var(--line); text-align: right; }
+.benchmark th:first-child { text-align: left; }
+.benchmark tbody th { font-weight: 400; }
+.benchmark td[colspan] { text-align: center; color: var(--muted); }
+.benchmark .ours, .benchmark .ours th { background: var(--plum-soft); color: var(--plum); font-weight: 600; }
+.benchmark-note { max-width: 860px; margin: 0 auto; color: var(--muted); font-size: 14px; }
+@media (max-width: 830px) {
+  .comparison ~ .stats { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 700px) {
+  .comparison-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .comparison-panel:first-child { grid-column: 1 / -1; }
+  .comparison-panel:not(:first-child) .divider svg { width: 25px; }
+  .comparison-panel:not(:first-child) :is(.before-label, .after-label) { top: 5px; font-size: 10px; padding: 2px 4px; }
+  .before-label { left: 5px; }
+  .after-label { right: 5px; }
+  .figure-columns { display: block; font-size: 12px; }
+  .figure-columns span + span::before { content: ' · '; font-weight: 400; color: var(--muted); }
+  .benchmark table { font-size: clamp(11px, 3.3vw, 14px); line-height: 1.45; }
+  .benchmark th, .benchmark td { padding: 8px 3px; }
+  .view-option label { padding: 7px 12px; font-size: 13px; }
+}
+@media (max-width: 480px) {
+  header:has(+ main .comparison) h1 { font-size: clamp(24px, 7.5vw, 29px); }
+  header:has(+ main .comparison) .buttons { gap: 7px; }
+  header:has(+ main .comparison) .btn { padding: 10px clamp(8px, 3vw, 14px); gap: 5px; font-size: 14px; }
+  header:has(+ main .comparison) .btn svg { width: 16px; height: 16px; }
+}

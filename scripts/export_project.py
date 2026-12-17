@@ -7,7 +7,7 @@ import argparse
 from pathlib import Path
 import shutil
 
-from build import ROOT, DIST, SITES
+from build import ROOT, DIST, SUBDOMAINS
 
 
 def export_project(name, output):
@@ -33,7 +33,7 @@ def export_project(name, output):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('project', choices=[site for site in SITES if site != 'home'])
+    parser.add_argument('project', choices=SUBDOMAINS)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     export_project(args.project, args.output)

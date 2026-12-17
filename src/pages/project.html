@@ -28,7 +28,7 @@
   </div>
 </nav>
 <header class="wrap" id="top">
-  <h1>{{title}}</h1>
+  <h1>{{text.text06}}</h1>
   <p class="venue">{{venue}}</p>
   <hr class="rule">
   <div class="authors">{{authors}}</div>
@@ -48,19 +48,7 @@
     </div>
   </section>
   {{sections}}
-  <section id="video">
-    <div class="wrap">
-      <h2>Video</h2>
-      <p class="sub">See the method and results in motion.</p>
-      <div class="video-player">
-        <iframe src="https://www.youtube-nocookie.com/embed/{{video_id}}?rel=0" title="{{video_title}}"
-          loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-      </div>
-      <p class="video-link"><a href="https://www.youtube.com/watch?v={{video_id}}">Watch on YouTube ↗</a></p>
-      {{press}}
-    </div>
-  </section>
+  {{video}}
   <section id="bibtex">
     <div class="wrap">
       <div class="citation-heading"><h2>BibTeX</h2><button class="copy-button" type="button" data-copy="citation">Copy citation</button></div>

@@ -9,6 +9,67 @@ def plain(value):
     return unescape(re.sub(r'<[^>]+>', '', value))
 
 
+def comparison(item):
+    """Render paired, aligned views. Without JS the paper figure is still available."""
+    panels = []
+    for scene in item['comparisons']:
+        label = escape(scene['scene'], quote=True)
+        images = ''.join(
+            f'<img src="{escape(scene[key], quote=True)}" alt="{escape(method)} reconstruction of {label}" '
+            f'width="{item["size"]}" height="{item["size"]}" decoding="async" draggable="false">'
+            for key, method in [('after', item['after']), ('before', item['before'])]
+        )
+        panels.append(
+            f'<div class="comparison-panel">{images}'
+            f'<span class="before-label">{escape(item["before"])}</span>'
+            f'<span class="after-label">{escape(item["after"])}</span>'
+            '<span class="divider" aria-hidden="true"><svg viewBox="0 0 32 32">'
+            '<path d="M13 11l-5 5 5 5m6-10 5 5-5 5"/></svg></span>'
+            '<input type="range" min="0" max="100" value="50" '
+            f'aria-label="Compare {escape(item["before"])} and {escape(item["after"])} on {label}">'
+            '</div>'
+        )
+    return (
+        '<figure class="comparison"><div class="comparison-grid">' + ''.join(panels) + '</div>'
+        f'<figcaption>{item["caption"]} Drag the dividers to compare the two methods. '
+        f'<a href="{escape(item["original"], quote=True)}" target="_blank" rel="noopener">'
+        'Full comparison (PDF) ↗</a></figcaption></figure>'
+        f'<noscript>{figure(item, eager=True)}</noscript>'
+    )
+
+
+def benchmark(data):
+    """Keep all reported scores available in the HTML, including without JavaScript."""
+    if data['default'] not in data['views'] or data['highlight'] not in data['scores']:
+        raise ValueError('Unknown default view count or highlighted method')
+    for method, scores in data['scores'].items():
+        if len(scores) != len(data['views']) or any(row is not None and len(row) != 3 for row in scores):
+            raise ValueError(f'Expected one PSNR/SSIM/LPIPS triple or null per view count for {method}')
+    options = []
+    for index, views in enumerate(data['views']):
+        ident = f'views-{views}'
+        checked = ' checked' if views == data['default'] else ''
+        rows = []
+        for method, scores in data['scores'].items():
+            highlight = ' class="ours"' if method == data['highlight'] else ''
+            values = scores[index]
+            cells = ('<td colspan="3">Out of memory</td>' if values is None else
+                     ''.join(f'<td>{escape(score)}</td>' for score in values))
+            rows.append(f'<tr{highlight}><th scope="row">{escape(method)}</th>{cells}</tr>')
+        options.append(
+            f'<div class="view-option"><input type="radio" name="input-views" id="{ident}"{checked}>'
+            f'<label for="{ident}">{views} views</label>'
+            f'<table aria-label="{escape(data["dataset"])} with {views} input views">'
+            '<thead><tr><th scope="col">Method</th><th scope="col">PSNR ↑</th>'
+            '<th scope="col">SSIM ↑</th><th scope="col">LPIPS ↓</th></tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table></div>'
+        )
+    return (
+        '<div class="benchmark" role="group" aria-label="Number of input views">'
+        + ''.join(options) + f'</div><p class="benchmark-note">{data["note"]}</p>'
+    )
+
+
 def figure(item, eager=False):
     loading = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
     original = item.get('original', item['src'])
@@ -23,13 +84,15 @@ def figure(item, eager=False):
     dimensions = f' width="{int(width)}" height="{int(height)}"' if width and height else ''
     narrow = item.get('layout') == 'narrow' or (width and height and height > width * 1.15)
     figure_class = ' class="figure-narrow"' if narrow else ''
+    labels = ''.join(f'<span>{escape(label)}</span>' for label in item.get('columns', []))
+    key = f'<div class="figure-columns">{labels}</div>' if labels else ''
     return (
         f'<figure{figure_class}>'
         f'<a class="figure-link" href="{escape(original, quote=True)}" '
         f'target="_blank" rel="noopener" aria-label="Open full-resolution figure: {escape(item["alt"], quote=True)}">'
         f'<img src="{escape(item["src"], quote=True)}" alt="{escape(item["alt"], quote=True)}" '
         f'{loading} decoding="async"{dimensions}></a>'
-        f'<figcaption>{caption}</figcaption></figure>'
+        f'{key}<figcaption>{caption}</figcaption></figure>'
     )
 
 
@@ -41,11 +104,12 @@ def section(item):
         for card in item.get('cards', [])
     )
     cards = f'<div class="cards">{cards}</div>' if cards else ''
+    scores = benchmark(item['benchmark']) if item.get('benchmark') else ''
     figures = ''.join(figure(item) for item in item.get('figures', []))
     return (
         f'<section id="{escape(item["id"], quote=True)}"><div class="wrap">'
         f'<h2>{item["title"]}</h2>{subtitle}'
-        f'<div class="prose">{paragraphs}</div>{cards}'
+        f'<div class="prose">{paragraphs}</div>{cards}{scores}'
         f'<div class="figure-stack">{figures}</div></div></section>'
     )
 
@@ -71,12 +135,17 @@ def values(name, data):
     icons = {
         'Paper': '<path d="M6 2h9l5 5v15H6zM14 3v5h5"/>',
         'Code': '<path d="m8 5-7 7 7 7 2-2-5-5 5-5zm8 0-2 2 5 5-5 5 2 2 7-7z"/>',
+        'Models': '<path d="m12 1 10 5.5-10 5.4L2 6.5zM2 8.6l9 4.9V23l-9-5zM22 8.6l-9 4.9V23l9-5z"/>',
         'Video': '<path d="M8 5v14l11-7z"/>',
     }
     links = [('Paper', project['links']['paper'])]
     if project['links'].get('code'):
         links.append(('Code', project['links']['code']))
-    links.append(('Video', '#video'))
+    if project['links'].get('models'):
+        links.append(('Models', project['links']['models']))
+    youtube = project.get('youtube')
+    if youtube:
+        links.append(('Video', '#video'))
     buttons = ''.join(
         f'<a class="btn" href="{escape(url, quote=True)}"><svg viewBox="0 0 24 24" '
         f'aria-hidden="true">{icons[label]}</svg>{label}</a>' for label, url in links
@@ -89,26 +158,29 @@ def values(name, data):
     nav = [('overview', 'Overview')]
     nav += [(item['id'], item.get('nav_title', item['id'].replace('-', ' ').title()))
             for item in project['sections']]
-    nav += [('video', 'Video'), ('bibtex', 'BibTeX')]
+    if youtube:
+        nav.append(('video', 'Video'))
+    nav.append(('bibtex', 'BibTeX'))
     nav_links = ''.join(f'<a href="#{escape(ident)}">{escape(label)}</a>' for ident, label in nav)
     bibtex = re.sub(r'<br\s*/?>', '\n', data['texts']['text01'])
     bibtex = plain(bibtex).strip()
-    youtube = project['youtube']
-    video_id = youtube['id']
-    if not re.fullmatch(r'[A-Za-z0-9_-]{11}', video_id):
+    if youtube and not re.fullmatch(r'[A-Za-z0-9_-]{11}', youtube['id']):
         raise ValueError(f'Invalid YouTube ID for {name}')
+    hero = project['hero']
     return {
         'title': escape(title), 'acronym': escape(project['acronym']),
         'description': escape(project['description'], quote=True),
-        'canonical': f'https://{name}.sinanw.com/',
+        'canonical': escape(data['source_url'], quote=True),
         'share_image': 'https://sinanw.com' + project['hero']['src'],
         'venue': data['texts']['text02'], 'authors': ''.join(authors),
         'affiliations': affiliations, 'author_note': author_note,
         'nav_links': nav_links, 'buttons': buttons,
-        'hero': figure(project['hero'], eager=True), 'stats': stats,
+        'hero': comparison(hero) if hero.get('comparisons') else figure(hero, eager=True),
+        'stats': stats,
         'tldr': project['tldr'], 'abstract': data['texts']['text07'],
         'sections': ''.join(section(item) for item in project['sections']),
-        'video_id': video_id, 'video_title': escape(youtube['title'], quote=True),
+        'video_id': youtube['id'] if youtube else '',
+        'video_title': escape(youtube['title'], quote=True) if youtube else '',
         'press': f'<p class="press">{data["texts"]["text09"]}</p>' if data['texts'].get('text09') else '',
         'bibtex': escape(bibtex),
         'paper_url': escape(project['links'].get('arxiv', project['links']['paper']), quote=True),

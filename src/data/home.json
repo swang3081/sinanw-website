@@ -17,6 +17,19 @@
   },
   "publications": [
     {
+      "title_html": "LoCoSplat: Real-Time <span style=\"white-space:nowrap\">Feed-Forward</span> 3D Gaussian Splatting with <span style=\"white-space:nowrap\">Minimal 3D Reasoning</span>",
+      "authors_html": "<strong>Sinan Wang</strong>*, Jinjin He*, Yuchen Sun, Duowen Chen, Shenyifan Lu, and Bo Zhu (*: co-first author)",
+      "venue_html": "<em>International Conference on Learning Representations (ICLR 2027)</em>",
+      "thumbnail": "/locosplat/figures/teaser.png",
+      "thumbnail_alt": "LoCoSplat and baseline reconstructions of three RealEstate10K scenes from 24 input views",
+      "links": [
+        { "label": "webpage", "url": "/locosplat/" },
+        { "label": "paper", "url": "https://arxiv.org/pdf/2610.04351" },
+        { "label": "code", "url": "https://github.com/swang3081/LoCoSplat" },
+        { "label": "models", "url": "https://huggingface.co/swang3081/LoCoSplat" }
+      ]
+    },
+    {
       "title_html": "EPIC: Robust Self-Intersection Handling via Early Prevention in Neural Cloth Simulation",
       "authors_html": "<strong>Sinan Wang</strong>, Zhouyingcheng Liao, Jinjin He, Yuchen Sun, Duowen Chen, Jihun Yu, Taku Komura, and Bo Zhu",
       "venue_html": "<em>arXiv preprint, 2026</em>",

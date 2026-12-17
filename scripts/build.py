@@ -1,4 +1,4 @@
-"""Build all five sites without dependencies: python scripts/build.py."""
+"""Build the homepage and research pages without dependencies."""
 from pathlib import Path
 import html
 import json
@@ -8,7 +8,9 @@ from project_pages import values as project_values
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
-SITES = ('home', 'hamwave', 'ogpp', 'vpfm', 'evm')
+SUBDOMAINS = ('hamwave', 'ogpp', 'vpfm', 'evm')
+MIGRATED_SITES = ('home', *SUBDOMAINS)
+SITES = (*MIGRATED_SITES, 'locosplat')
 SITE_URL = 'https://sinanw.com'
 
 
@@ -60,6 +62,10 @@ def build():
         if name != 'home' and 'project' in data:
             template = 'project.html'
             values.update(project_values(name, data))
+            values['video'] = ''
+            if data['project'].get('youtube'):
+                video = (ROOT / 'src/components/project-video.html').read_text(encoding='utf-8')
+                values['video'] = render(video.rstrip(), values)
         output = render((ROOT / 'src/pages' / template).read_text(encoding='utf-8'), values)
         path = DIST / ('' if name == 'home' else name) / 'index.html'
         path.parent.mkdir(parents=True, exist_ok=True)

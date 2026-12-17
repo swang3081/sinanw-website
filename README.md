@@ -1,19 +1,21 @@
 # Sinan Wang's websites
 
 网站源代码统一维护在 [swang3081/sinanw-website](https://github.com/swang3081/sinanw-website)。
-个人主页和 Gallery 保留原 Carrd 设计；HamWave、OGPP、VPFM、EVM 使用与
+个人主页和 Gallery 保留原 Carrd 设计。LoCoSplat、HamWave、OGPP、VPFM、EVM 使用与
 [EPIC](https://swang3081.github.io/EPIC/) 一致的字体、配色、导航和论文展示布局。
 
 | 页面 | 主站内路径 | 独立项目页的目标规范地址 |
 | --- | --- | --- |
 | Homepage | https://sinanw.com/ | — |
 | Gallery | https://sinanw.com/#gallery | — |
+| LoCoSplat | https://sinanw.com/locosplat/ | — |
 | HamWave | https://sinanw.com/hamwave/ | https://hamwave.sinanw.com/ |
 | OGPP | https://sinanw.com/ogpp/ | https://ogpp.sinanw.com/ |
 | VPFM | https://sinanw.com/vpfm/ | https://vpfm.sinanw.com/ |
 | EVM | https://sinanw.com/evm/ | https://evm.sinanw.com/ |
 
-四个项目已于 2026 年 12 月 14 日完成改版和子域名迁移。原子域名均指向 GitHub Pages，
+LoCoSplat 仅通过主站的 `/locosplat/` 发布，推送到中央仓库 `main` 即可更新。
+其余四个项目已于 2026 年 12 月 14 日完成改版和子域名迁移。原子域名均指向 GitHub Pages，
 HTTPS 证书已签发并开启强制 HTTPS，页面和媒体访问已验证。个人主页和原 EPIC
 分享地址保持正常。
 
@@ -34,11 +36,12 @@ python -m http.server 4173 --bind 127.0.0.1 --directory dist
 | --- | --- |
 | `src/data/home.json` | 个人介绍、Gallery 和主页论文列表 |
 | `src/components/publication.html` | 主页论文的共用组件 |
-| `src/data/{hamwave,ogpp,vpfm,evm}.json` | 项目页的文字与结构化内容 |
-| `src/pages/project.html` | 四个项目共用的页面模板 |
+| `src/data/{locosplat,hamwave,ogpp,vpfm,evm}.json` | 项目页的文字与结构化内容 |
+| `src/pages/project.html` | 五个项目共用的页面模板 |
+| `src/components/project-video.html` | 仅在提供 YouTube 视频时显示 |
 | `scripts/project_pages.py` | 将项目 JSON 渲染为页面内容 |
 | `public/styles/project.css` | EPIC 风格的共用样式与响应式规则 |
-| `public/scripts/project.js` | 项目导航与 BibTeX 复制交互 |
+| `public/scripts/project.js` | 项目导航、图片对比和 BibTeX 复制 |
 | `public/<project>/figures/` | 论文图的无损 PNG 预览和原始 PDF |
 | `scripts/export_project.py` | 导出单个项目供独立子域名部署 |
 | `deployment/project-page.yml` | 独立项目仓库使用的 Actions 工作流模板 |
@@ -48,6 +51,11 @@ python -m http.server 4173 --bind 127.0.0.1 --directory dist
 `youtube`、`hero`、`stats`、`sections` 等字段。修改作者区时编辑 `project.authors`；
 旧 `texts.text05` 仅保留迁移记录。新增结果图放入 `sections[].figures`，提供
 `src`、`original`、`alt`、`caption`，可指定尺寸和 `layout: "narrow"`。
+
+LoCoSplat 的 `source_url` 用作页面规范地址。模型链接在 `project.links.models`，
+首屏滑块的成对图片在 `project.hero.comparisons`。评测表在 `sections` 的
+`results.benchmark` 中，按 `views` 顺序填写每个方法的 PSNR、SSIM 和 LPIPS，
+显存不足填 `null`。论文列表的缩略图和链接另见 `src/data/home.json`。
 
 论文图片从 arXiv 源文件提取，点击预览可打开原始 PDF。素材来源、尺寸和处理方式见
 [项目媒体记录](docs/project-media.md)。YouTube 使用既有视频嵌入，未重新压缩视频。

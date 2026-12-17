@@ -6,7 +6,7 @@ from urllib.parse import unquote, urlsplit
 import json
 import re
 
-from build import ROOT, DIST, SITES
+from build import ROOT, DIST, MIGRATED_SITES, SITES
 
 
 class Document(HTMLParser):
@@ -103,7 +103,9 @@ def check_project(file, source, data, failures):
     document = ProjectDocument(source)
     elements = document.elements
     ids = [element['attrs']['id'] for element in elements if 'id' in element['attrs']]
-    shared_ids = {'top', 'project-links', 'overview', 'abstract', 'video', 'bibtex', 'citation'}
+    shared_ids = {'top', 'project-links', 'overview', 'abstract', 'bibtex', 'citation'}
+    if project.get('youtube'):
+        shared_ids.add('video')
     section_ids = [section.get('id') for section in project.get('sections', [])]
     valid_ids = []
     for ident in section_ids:
@@ -138,7 +140,10 @@ def check_project(file, source, data, failures):
 
     frames = [element['attrs'] for element in elements if element['tag'] == 'iframe']
     video = project.get('youtube', {})
-    if len(frames) != 1:
+    if not video:
+        if frames or 'video' in ids:
+            failures.append(f'Unexpected video without a configured source: {name}')
+    elif len(frames) != 1:
         failures.append(f'Project page must have one YouTube iframe: {name}')
     else:
         frame = frames[0]
@@ -162,6 +167,13 @@ def check_project(file, source, data, failures):
                                   for figure in section.get('figures', [])]
     image_sources = {image.get('src') for image in images}
     links = {element['attrs'].get('href') for element in elements if element['tag'] == 'a'}
+    for pair in project['hero'].get('comparisons', []):
+        if pair['before'] == pair['after'] or not {pair['before'], pair['after']} <= image_sources:
+            failures.append(f'Expected distinct comparison images: {name} -> {pair["scene"]}')
+    for resource in ('paper', 'code', 'models'):
+        url = project['links'].get(resource)
+        if url and url not in links:
+            failures.append(f'Missing {resource} link: {name} -> {url}')
     for figure in figures:
         if figure['src'] not in image_sources:
             failures.append(f'Configured project figure was not rendered: {name} -> {figure["src"]}')
@@ -183,7 +195,7 @@ def check_project(file, source, data, failures):
 
 def migrated_original(source):
     source = source.replace('href="https://sinanwang142@gmail.com"', 'href="mailto:sinanwang142@gmail.com"')
-    for site in SITES:
+    for site in MIGRATED_SITES:
         host = 'sinanw.com' if site == 'home' else site + '.sinanw.com'
         target = '/' if site == 'home' else f'/{site}/'
         source = re.sub(r'(<a\b[^>]*\bhref=")https://' + re.escape(host) + r'/?(?=")', lambda m: m[1] + target, source)
@@ -227,7 +239,7 @@ def check(fidelity=False):
             if not (DIST / urlsplit(ref).path.lstrip('/')).exists():
                 failures.append(f'Missing CSS asset: {ref}')
     if fidelity:
-        for name in SITES:
+        for name in MIGRATED_SITES:
             original = (ROOT / 'migration/original' / name / 'index.html').read_text(encoding='utf-8')
             output = (DIST / ('' if name == 'home' else name) / 'index.html').read_text(encoding='utf-8')
             if Document(migrated_original(original)).body != Document(output).body:
