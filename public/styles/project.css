@@ -138,9 +138,9 @@ header h1 span { display: inline-block; }
 
 /* The radio group switches between complete, screen-reader friendly tables. */
 .benchmark {
-  display: flex; justify-content: center; flex-wrap: wrap; gap: 8px;
   max-width: 860px; margin: 26px auto 12px; font-variant-numeric: tabular-nums;
 }
+.benchmark[role="group"] { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
 .view-option { display: contents; }
 .view-option input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .view-option label {
@@ -156,8 +156,15 @@ header h1 span { display: inline-block; }
 .benchmark th:first-child { text-align: left; }
 .benchmark tbody th { font-weight: 400; }
 .benchmark td[colspan] { text-align: center; color: var(--muted); }
-.benchmark .ours, .benchmark .ours th { background: var(--plum-soft); color: var(--plum); font-weight: 600; }
+.benchmark .ours { background: var(--plum-soft); color: var(--plum); }
+.benchmark .ours th, .benchmark strong { font-weight: 600; }
+.benchmark-context { max-width: 860px; margin: 18px auto 12px; }
 .benchmark-note { max-width: 860px; margin: 0 auto; color: var(--muted); font-size: 14px; }
+details.benchmark { margin: 0 auto; border-bottom: 1px solid var(--line); }
+.benchmark summary { padding: 12px 0; color: var(--plum); font-size: 16px; font-weight: 500; cursor: pointer; }
+.benchmark summary:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; }
+.benchmark summary:hover { text-decoration: underline; }
+.benchmark .benchmark-note { margin: 12px 0 18px; }
 @media (max-width: 830px) {
   .comparison ~ .stats { grid-template-columns: repeat(2, minmax(0,1fr)); }
 }
@@ -172,6 +179,8 @@ header h1 span { display: inline-block; }
   .figure-columns span + span::before { content: ' · '; font-weight: 400; color: var(--muted); }
   .benchmark table { font-size: clamp(11px, 3.3vw, 14px); line-height: 1.45; }
   .benchmark th, .benchmark td { padding: 8px 3px; }
+  .benchmark td { white-space: nowrap; }
+  .benchmark summary { font-size: 14px; }
   .view-option label { padding: 7px 12px; font-size: 13px; }
 }
 @media (max-width: 480px) {

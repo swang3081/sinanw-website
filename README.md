@@ -55,7 +55,10 @@ python -m http.server 4173 --bind 127.0.0.1 --directory dist
 LoCoSplat 的 `source_url` 用作页面规范地址。模型链接在 `project.links.models`，
 首屏滑块的成对图片在 `project.hero.comparisons`。评测表在 `sections` 的
 `results.benchmark` 中，按 `views` 顺序填写每个方法的 PSNR、SSIM 和 LPIPS，
-显存不足填 `null`。论文列表的缩略图和链接另见 `src/data/home.json`。
+显存不足填 `null`，未报告填 `"unreported"`。效率和迁移实验在相应章节的 `tables`
+中，列名末尾的 ↑ 或 ↓ 决定每列最优值的加粗方向。更新数据时对照修订稿与
+[开源库结果](https://github.com/swang3081/LoCoSplat#results)，并同步核对摘要、图片说明和首屏数字。
+论文列表的缩略图和链接另见 `src/data/home.json`。
 
 论文图片从 arXiv 源文件提取，点击预览可打开原始 PDF。素材来源、尺寸和处理方式见
 [项目媒体记录](docs/project-media.md)。YouTube 使用既有视频嵌入，未重新压缩视频。

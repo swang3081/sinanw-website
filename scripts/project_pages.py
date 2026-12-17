@@ -38,35 +38,70 @@ def comparison(item):
     )
 
 
+QUALITY_COLUMNS = ('PSNR ↑', 'SSIM ↑', 'LPIPS ↓')
+
+
+def score_table(title, rows, highlight, columns=QUALITY_COLUMNS):
+    """Mark column leaders independently of the authors' highlighted method."""
+    def number(value):
+        return float(value.replace(',', ''))
+
+    reported = [row for row in rows.values() if isinstance(row, list)]
+    if not reported or highlight not in rows or any(len(row) != len(columns) for row in reported):
+        raise ValueError(f'Invalid rows in {title}')
+    if not columns or any(not col.endswith(('↑', '↓')) for col in columns):
+        raise ValueError(f'Expected a direction for each metric in {title}')
+    best = []
+    for index, column in enumerate(columns):
+        choose = max if column.endswith('↑') else min
+        best.append(choose(number(row[index]) for row in reported))
+
+    body = []
+    for method, values in rows.items():
+        style = ' class="ours"' if method == highlight else ''
+        if isinstance(values, list):
+            cells = ''.join(
+                f'<td><strong>{escape(value)}</strong></td>' if number(value) == winner
+                else f'<td>{escape(value)}</td>'
+                for value, winner in zip(values, best)
+            )
+        elif values in (None, 'unreported'):
+            reason = 'Out of memory' if values is None else 'Not reported'
+            cells = f'<td colspan="{len(columns)}">{reason}</td>'
+        else:
+            raise ValueError(f'Invalid result for {method} in {title}')
+        body.append(f'<tr{style}><th scope="row">{escape(method)}</th>{cells}</tr>')
+
+    headings = ''.join(f'<th scope="col">{escape(column)}</th>' for column in columns)
+    return (
+        f'<table aria-label="{escape(title, quote=True)}">'
+        f'<thead><tr><th scope="col">Method</th>{headings}</tr></thead>'
+        f'<tbody>{"".join(body)}</tbody></table>'
+    )
+
+
 def benchmark(data):
     """Keep all reported scores available in the HTML, including without JavaScript."""
     if data['default'] not in data['views'] or data['highlight'] not in data['scores']:
         raise ValueError('Unknown default view count or highlighted method')
     for method, scores in data['scores'].items():
-        if len(scores) != len(data['views']) or any(row is not None and len(row) != 3 for row in scores):
-            raise ValueError(f'Expected one PSNR/SSIM/LPIPS triple or null per view count for {method}')
+        if len(scores) != len(data['views']):
+            raise ValueError(f'Expected one result per view count for {method}')
     options = []
     for index, views in enumerate(data['views']):
         ident = f'views-{views}'
         checked = ' checked' if views == data['default'] else ''
-        rows = []
-        for method, scores in data['scores'].items():
-            highlight = ' class="ours"' if method == data['highlight'] else ''
-            values = scores[index]
-            cells = ('<td colspan="3">Out of memory</td>' if values is None else
-                     ''.join(f'<td>{escape(score)}</td>' for score in values))
-            rows.append(f'<tr{highlight}><th scope="row">{escape(method)}</th>{cells}</tr>')
+        rows = {method: scores[index] for method, scores in data['scores'].items()}
+        title = f'{data["dataset"]} with {views} input views'
         options.append(
             f'<div class="view-option"><input type="radio" name="input-views" id="{ident}"{checked}>'
             f'<label for="{ident}">{views} views</label>'
-            f'<table aria-label="{escape(data["dataset"])} with {views} input views">'
-            '<thead><tr><th scope="col">Method</th><th scope="col">PSNR ↑</th>'
-            '<th scope="col">SSIM ↑</th><th scope="col">LPIPS ↓</th></tr></thead>'
-            f'<tbody>{"".join(rows)}</tbody></table></div>'
+            f'{score_table(title, rows, data["highlight"])}</div>'
         )
+    context = f'<p class="benchmark-context">{data["context"]}</p>' if data.get('context') else ''
     return (
         '<div class="benchmark" role="group" aria-label="Number of input views">'
-        + ''.join(options) + f'</div><p class="benchmark-note">{data["note"]}</p>'
+        + ''.join(options) + f'</div>{context}<p class="benchmark-note">{data["note"]}</p>'
     )
 
 
@@ -105,11 +140,17 @@ def section(item):
     )
     cards = f'<div class="cards">{cards}</div>' if cards else ''
     scores = benchmark(item['benchmark']) if item.get('benchmark') else ''
+    tables = ''.join(
+        f'<details class="benchmark"><summary>{escape(table["title"])}</summary>'
+        f'{score_table(table["title"], table["rows"], table["highlight"], table.get("columns", QUALITY_COLUMNS))}'
+        f'<p class="benchmark-note">{table["note"]}</p></details>'
+        for table in item.get('tables', [])
+    )
     figures = ''.join(figure(item) for item in item.get('figures', []))
     return (
         f'<section id="{escape(item["id"], quote=True)}"><div class="wrap">'
         f'<h2>{item["title"]}</h2>{subtitle}'
-        f'<div class="prose">{paragraphs}</div>{cards}{scores}'
+        f'<div class="prose">{paragraphs}</div>{cards}{scores}{tables}'
         f'<div class="figure-stack">{figures}</div></div></section>'
     )
 

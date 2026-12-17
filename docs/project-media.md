@@ -17,12 +17,19 @@ linked original PDF. Paper copyrights and licenses remain with their owners.
 
 ## LoCoSplat
 
-The [arXiv source archive](https://arxiv.org/src/2610.04351v1) supplies the
-abstract and figures. The [paper](https://arxiv.org/html/2610.04351v1#S3.T1)
-supplies the RealEstate10K scores and the six-view efficiency protocol.
-The [code](https://github.com/swang3081/LoCoSplat) and
-[model weights](https://huggingface.co/swang3081/LoCoSplat) are public.
-The project and homepage list ICLR 2027 per the authors' acceptance update.
+The ICLR 2027 revision supplies the abstract and the RealEstate10K, efficiency,
+ACID and ScanNet tables. Cross-checked on December 17, 2026 against the authors'
+revised manuscript and the [accepted-version results in the code repository](https://github.com/swang3081/LoCoSplat/blob/439bdeb8c6cfe325ad7b9231a1b7fa11c1f771ec/README.md#results).
+The manuscript includes additional baselines in the efficiency and transfer tables.
+The [arXiv v1 source](https://arxiv.org/src/2610.04351v1) supplies the five
+figures below. All five still match the revised manuscript byte for byte.
+The checkpoints are available on [Hugging Face](https://huggingface.co/swang3081/LoCoSplat)
+and [GitHub Releases](https://github.com/swang3081/LoCoSplat/releases/tag/v1.0.0).
+
+The sliders use selected 24-view examples with retrained VolSplat at its default
+D=128 and LoCoSplat at D=64. The separate matched D=64 VolSplat quality result
+is reported only at 24 views. Check the latest manuscript and public code
+repository together when updating the scores, since arXiv v1 predates the revision.
 
 | Output stem | Original PDF in `figures/` | PNG dimensions | Content |
 | --- | --- | --- | --- |
