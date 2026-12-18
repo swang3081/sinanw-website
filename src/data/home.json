@@ -30,6 +30,18 @@
       ]
     },
     {
+      "title_html": "GPUPhysBench: Benchmarking Coding Agents for Correct and Efficient GPU <span style=\"white-space:nowrap\">Physics Simulation</span>",
+      "authors_html": "Yuchen Sun, <strong>Sinan Wang</strong>, Jinjin He, and <span style=\"white-space:nowrap\">Bo Zhu</span>",
+      "venue_html": "<em>International Conference on Learning Representations (ICLR 2027)</em>",
+      "thumbnail": "assets/images/gpuphysbench-simulations.svg",
+      "thumbnail_alt": "GPUPhysBench reference simulations of vortex rings, a water drop, a vortex street, jelly, snow and cloth",
+      "links": [
+        { "label": "webpage", "url": "https://yuchen-sun-cg.github.io/projects/gpuphysbench/" },
+        { "label": "paper", "url": "https://arxiv.org/pdf/2609.35639" },
+        { "label": "code", "url": "https://github.com/yuchen203/gpu_phys_bench" }
+      ]
+    },
+    {
       "title_html": "EPIC: Robust Self-Intersection Handling via Early Prevention in Neural Cloth Simulation",
       "authors_html": "<strong>Sinan Wang</strong>, Zhouyingcheng Liao, Jinjin He, Yuchen Sun, Duowen Chen, Jihun Yu, Taku Komura, and Bo Zhu",
       "venue_html": "<em>arXiv preprint, 2026</em>",
