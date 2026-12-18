@@ -170,7 +170,7 @@ def check_project(file, source, data, failures):
     for pair in project['hero'].get('comparisons', []):
         if pair['before'] == pair['after'] or not {pair['before'], pair['after']} <= image_sources:
             failures.append(f'Expected distinct comparison images: {name} -> {pair["scene"]}')
-    for resource in ('paper', 'code', 'models'):
+    for resource in ('paper', 'openreview', 'code', 'models'):
         url = project['links'].get(resource)
         if url and url not in links:
             failures.append(f'Missing {resource} link: {name} -> {url}')

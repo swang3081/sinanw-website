@@ -63,6 +63,7 @@
     "author_note": "* Equal contribution",
     "links": {
       "paper": "https://arxiv.org/pdf/2610.04351",
+      "openreview": "https://openreview.net/forum?id=3nIgOGSdxt",
       "arxiv": "https://arxiv.org/abs/2610.04351",
       "code": "https://github.com/swang3081/LoCoSplat",
       "models": "https://huggingface.co/swang3081/LoCoSplat"

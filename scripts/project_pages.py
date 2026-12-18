@@ -175,11 +175,14 @@ def values(name, data):
     author_note = f'<p class="author-note">{note}</p>' if note else ''
     icons = {
         'Paper': '<path d="M6 2h9l5 5v15H6zM14 3v5h5"/>',
+        'OpenReview': '<path fill-rule="evenodd" d="M5 3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8l-6 4v-4a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zm2 5v2h10V8zm0 4v2h7v-2z"/>',
         'Code': '<path d="m8 5-7 7 7 7 2-2-5-5 5-5zm8 0-2 2 5 5-5 5 2 2 7-7z"/>',
         'Models': '<path d="m12 1 10 5.5-10 5.4L2 6.5zM2 8.6l9 4.9V23l-9-5zM22 8.6l-9 4.9V23l9-5z"/>',
         'Video': '<path d="M8 5v14l11-7z"/>',
     }
     links = [('Paper', project['links']['paper'])]
+    if project['links'].get('openreview'):
+        links.append(('OpenReview', project['links']['openreview']))
     if project['links'].get('code'):
         links.append(('Code', project['links']['code']))
     if project['links'].get('models'):
