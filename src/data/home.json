@@ -69,6 +69,30 @@
       ]
     },
     {
+      "title_html": "Rethinking the Roles of Diffusion and Decoding: Predictive-State Flows for Parallel Language Generation",
+      "authors_html": "Jinjin He*, Xinsong Feng*, Lucheng Fu, <strong style=\"white-space:nowrap\">Sinan Wang</strong>, Bo Zhu, and Jiayun Wang <span style=\"white-space:nowrap\">(*: co-first author)</span>",
+      "venue_html": "<em>arXiv preprint, 2026</em>",
+      "thumbnail": "assets/images/psf-prefix.png",
+      "thumbnail_alt": "A flow prior generates eight predictive states for parallel decoding, each representing only the preceding blocks",
+      "links": [
+        { "label": "webpage", "url": "https://jinjinhe2001.github.io/psf/" },
+        { "label": "paper", "url": "https://arxiv.org/pdf/2610.12898" },
+        { "label": "code", "url": "https://github.com/jinjinhe2001/Predictive-State-Flows-for-Parallel-Language-Generation" },
+        { "label": "models", "url": "https://huggingface.co/jinjinhe2001/PSF-ParallelLM" }
+      ]
+    },
+    {
+      "title_html": "A Simulation-Grounded Agentic VLM Framework for Wildfire <span style=\"white-space:nowrap\">Monitoring and Reporting</span>",
+      "authors_html": "Duowen Chen, Yuchen Sun, Zhiqi Li, Yuxuan Liao, <strong style=\"white-space:nowrap\">Sinan Wang</strong>, Bart van Bloemen Waanders, and <span style=\"white-space:nowrap\">Bo Zhu</span>",
+      "venue_html": "<em>arXiv preprint, 2026</em>",
+      "thumbnail": "assets/images/wildfire-vlm.jpg",
+      "thumbnail_alt": "Two wildfire simulations shown as maps, rendered fire scenes and generated aerial views",
+      "links": [
+        { "label": "webpage", "url": "https://cdwj.github.io/projects/wildfire-vlm/index.html" },
+        { "label": "paper", "url": "https://arxiv.org/pdf/2610.02451" }
+      ]
+    },
+    {
       "title_html": "Neural Harmonic Measure Operator",
       "authors_html": "Jinjin He, <strong>Sinan Wang</strong>, Yuchen Sun, Bo Zhu",
       "venue_html": "<em>Neural Information Processing Systems (NeurIPS 2026)</em>",
