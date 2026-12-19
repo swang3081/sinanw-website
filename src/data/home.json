@@ -76,7 +76,7 @@
     },
     {
       "title_html": "EPIC: Robust Self-Intersection Handling via Early Prevention in Neural Cloth Simulation",
-      "topics": ["Physical Simulation", "Cloth Simulation", "Contact & Collision Handling"],
+      "topics": ["Physical Simulation", "Neural Simulation", "Cloth Simulation", "Contact & Collision Handling"],
       "authors_html": "<strong>Sinan Wang</strong>, Zhouyingcheng Liao, Jinjin He, Yuchen Sun, Duowen Chen, Jihun Yu, Taku Komura, and Bo Zhu",
       "venue_html": "<em>arXiv preprint, 2026</em>",
       "thumbnail": "assets/images/epic.jpg",
@@ -477,7 +477,7 @@
     },
     {
       "title_html": "SENC: Handling Self-collision in Neural Cloth Simulation",
-      "topics": ["Physical Simulation", "Cloth Simulation", "Contact & Collision Handling"],
+      "topics": ["Physical Simulation", "Neural Simulation", "Cloth Simulation", "Contact & Collision Handling"],
       "authors_html": "Zhouyingcheng Liao*, <strong>Sinan Wang*</strong>, Taku Komura (*: co-first author)",
       "venue_html": "<em>ECCV 2024</em>",
       "links": [

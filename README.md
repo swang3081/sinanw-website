@@ -74,7 +74,7 @@ All Publications 按 `publications` 数组顺序显示全部论文，两栏的�
 在 `src/data/home.json` 的 `author_urls` 里维护作者主页，姓名按论文里的拼写填写，
 不含星号或 HTML 标签。构建时会为所有匹配的署名加上链接。没有对应网址的姓名保留为纯文本。
 
-每篇论文用 `topics` 按显示顺序列出 2–3 个研究方向。标签在资源链接下方单独成行，
+每篇论文用 `topics` 按显示顺序列出研究方向。标签在资源链接下方单独成行，
 没有链接时显示在发表信息下方。流体和布料模拟类论文同时标注 `Physical Simulation`。
 相同标签共用 `public/styles/publications.css` 里的配色，新标签默认显示为灰色。
 构建时会根据该样式表的内容自动更新引用地址中的版本号。

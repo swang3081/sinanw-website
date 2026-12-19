@@ -20,6 +20,7 @@
   background: #eef0f3;
 }
 .publication-topics [data-topic="Physical Simulation"] { color: #0c635f; background: #dcf4f0; }
+.publication-topics [data-topic="Neural Simulation"],
 .publication-topics [data-topic="Physical AI"] { color: #4943a2; background: #e9eaff; }
 .publication-topics [data-topic="3D Reconstruction"],
 .publication-topics [data-topic="3D Generation"],
