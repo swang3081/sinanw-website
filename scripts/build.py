@@ -69,7 +69,7 @@ def build():
         values = {'site_url': SITE_URL, **{f'text.{key}': value for key, value in data['texts'].items()}}
         if name == 'home':
             papers = data['publications']
-            selected = [author_position(item) <= 3 for item in papers]
+            selected = [item.get('selected', author_position(item) <= 2) for item in papers]
             values['selected_count'] = sum(selected)
             values['total_count'] = len(papers)
             values['publications'] = ''.join(publication(item, i, selected[i]) for i, item in enumerate(papers))

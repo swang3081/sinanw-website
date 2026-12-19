@@ -93,6 +93,20 @@
       ]
     },
     {
+      "title_html": "A Variational Optimal Transport Operator on <span style=\"white-space:nowrap\">Incompressible Flow</span>",
+      "authors_html": "Jinjin He, Shenyifan Lu, <strong style=\"white-space:nowrap\">Sinan Wang</strong>, Zhiqi Li, Duowen Chen, and <span style=\"white-space:nowrap\">Bo Zhu</span>",
+      "venue_html": "<em>arXiv preprint, 2026</em>",
+      "thumbnail": "assets/images/viot-3d-letters.webp",
+      "thumbnail_alt": "VIOT transports colored 3D letters and digits between target shapes using incompressible flow",
+      "links": [
+        { "label": "webpage", "url": "https://jinjinhe2001.github.io/viot/" },
+        { "label": "paper", "url": "https://arxiv.org/pdf/2609.13729" },
+        { "label": "code", "url": "https://github.com/jinjinhe2001/VIOT" },
+        { "label": "models", "url": "https://huggingface.co/jinjinhe2001/VIOT" },
+        { "label": "demo", "url": "https://jinjinhe2001.github.io/viot/#demo" }
+      ]
+    },
+    {
       "title_html": "Neural Harmonic Measure Operator",
       "authors_html": "Jinjin He, <strong>Sinan Wang</strong>, Yuchen Sun, Bo Zhu",
       "venue_html": "<em>Neural Information Processing Systems (NeurIPS 2026)</em>",
@@ -189,6 +203,7 @@
     },
     {
       "title_html": "Hermite-NGP: Gradient-Augmented Hash Encoding for Learning PDEs",
+      "selected": true,
       "authors_html": "Jinjin He, Zhiqi Li, <strong>Sinan Wang</strong>, Bo Zhu",
       "venue_html": "<em>ICML 2026</em>",
       "links": [
