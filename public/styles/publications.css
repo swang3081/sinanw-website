@@ -1,3 +1,29 @@
+/* The same topic always has the same color in both publication views. */
+[data-publication] [data-topic] {
+  display: inline-block;
+  vertical-align: .08em;
+  margin-inline-end: .4em;
+  padding: .24em .66em;
+  border-radius: .42em;
+  font-size: max(12px, .8125em);
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  color: #42474f;
+  background: #eef0f3;
+}
+[data-publication] [data-topic="3D Reconstruction"] { color: #984112; background: #ffebdd; }
+[data-publication] [data-topic="AI Agents"]         { color: #066378; background: #daf3f8; }
+[data-publication] [data-topic="Cloth Simulation"]  { color: #a12d52; background: #fce5ee; }
+[data-publication] [data-topic="Generative AI"]     { color: #6837a5; background: #efe6ff; }
+[data-publication] [data-topic="Neural Operator"]   { color: #106644; background: #ddf5e8; }
+[data-publication] [data-topic="Fluid Simulation"]  { color: #2455a4; background: #e2eeff; }
+[data-publication] [data-topic="Neural PDEs"]       { color: #785407; background: #fff2cc; }
+
+/* Keep video titles together when a tagged venue wraps onto two lines. */
+[data-publication] .style-6:has([data-topic]) { text-wrap: pretty; }
+[data-publication] .style-6:has([data-topic]) a { white-space: nowrap; }
+
 /* Keep linked bylines quieter than the paper and project links. */
 [data-publication] .text-component a.publication-author {
   white-space: nowrap;

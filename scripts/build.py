@@ -58,7 +58,11 @@ def publication(item, index, selected, author_urls):
     src = html.escape(item['thumbnail'], quote=True)
     alt = html.escape(item.get('thumbnail_alt', ''), quote=True)
     image = f'<img src="" data-src="{src}" alt="{alt}" />' if layout['deferred'] else f'<img src="{src}" alt="{alt}" />'
-    blocks = [item['title_html'], link_authors(item['authors_html'], author_urls), item['venue_html']]
+    venue = item['venue_html']
+    if item.get('topic'):
+        topic = html.escape(item['topic'], quote=True)
+        venue = f'<span data-topic="{topic}">{topic}</span> {venue}'
+    blocks = [item['title_html'], link_authors(item['authors_html'], author_urls), venue]
     if item.get('links'):
         blocks.append(', '.join(f'<a href="{html.escape(link["url"], quote=True)}">{html.escape(link["label"])}</a>' for link in item['links']))
     paragraphs = []
