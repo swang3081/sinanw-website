@@ -1,4 +1,5 @@
 """Build the homepage and research pages without dependencies."""
+from hashlib import sha256
 from pathlib import Path
 import html
 import json
@@ -62,7 +63,7 @@ def publication(item, index, selected, author_urls):
     if item.get('links'):
         blocks.append(', '.join(f'<a href="{html.escape(link["url"], quote=True)}">{html.escape(link["label"])}</a>' for link in item['links']))
     if item.get('topics'):
-        # Wrap the badges as a group after the resource links (or the venue if no links).
+        # The flex container starts a new line below the links (or the venue if no links).
         topics = (html.escape(label, quote=True) for label in item['topics'])
         badges = ' '.join(f'<span data-topic="{topic}">{topic}</span>' for topic in topics)
         blocks[-1] = f'<span>{blocks[-1]}</span> <span class="publication-topics">{badges}</span>'
@@ -86,6 +87,8 @@ def build():
         data = json.loads((ROOT / 'src/data' / f'{name}.json').read_text(encoding='utf-8'))
         values = {'site_url': SITE_URL, **{f'text.{key}': value for key, value in data['texts'].items()}}
         if name == 'home':
+            css = DIST / 'styles' / 'publications.css'
+            values['publications_css_version'] = sha256(css.read_bytes()).hexdigest()[:12]
             papers = data['publications']
             selected = [item.get('selected', author_position(item) <= 2) for item in papers]
             values['selected_count'] = sum(selected)

@@ -1,11 +1,10 @@
-[data-publication] .text-component:has(> .publication-topics),
 .publication-topics {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: .4rem .7rem;
+  gap: .32rem .38rem;
+  margin-block-start: .5rem;
 }
-.publication-topics { gap: .32rem .38rem; }
 
 /* The same topic always has the same color in both publication views. */
 [data-publication] [data-topic] {
@@ -47,7 +46,6 @@
 .publication-topics [data-topic="Neural PDEs"] { color: #785407; background: #fff2cc; }
 
 @media (max-width: 430px) {
-  [data-publication] .text-component:has(> .publication-topics) { column-gap: .5rem; }
   [data-publication] [data-topic] { padding-inline: .5em; }
 }
 
