@@ -71,6 +71,9 @@ LoCoSplat 的 `source_url` 用作页面规范地址。模型链接在 `project.l
 目前第三作者的论文中，只有 Hermite-NGP 标记了 `"selected": true`。
 All Publications 按 `publications` 数组顺序显示全部论文，两栏的数量会自动更新。
 
+在 `src/data/home.json` 的 `author_urls` 里维护作者主页，姓名按论文里的拼写填写，
+不含星号或 HTML 标签。构建时会为所有匹配的署名加上链接。没有对应网址的姓名保留为纯文本。
+
 在 `src/data/home.json` 的 `publications` 开头添加一项，沿用 publication 组件。
 新论文可以省略 `layout`；已有论文的 `layout` 用于保持原来的排版。
 

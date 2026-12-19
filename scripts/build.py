@@ -33,7 +33,20 @@ def author_position(item):
     raise ValueError(f'Cannot find Sinan Wang in the author list for {item["title_html"]}')
 
 
-def publication(item, index, selected):
+def link_authors(byline, urls):
+    """Link whole names, leaving the original HTML, separators and credit markers intact."""
+    parts = re.split(r'(<[^>]+>|,\s*(?:and\s+)?|\s+and\s+|\s*\(\*[^)]*\)|\*+)', byline)
+    for i in range(0, len(parts), 2):
+        name = html.unescape(parts[i].strip())
+        if name in urls:
+            url = html.escape(urls[name], quote=True)
+            target = '' if urls[name] == SITE_URL + '/' else ' target="_blank" rel="noopener noreferrer"'
+            link = f'<a class="publication-author" href="{url}"{target}>{html.escape(name)}</a>'
+            parts[i] = parts[i].replace(parts[i].strip(), link)
+    return ''.join(parts)
+
+
+def publication(item, index, selected, author_urls):
     # Existing IDs preserve the source selectors exactly. New publications may
     # omit layout; the original instance-12 rules provide the same responsive layout.
     layout = item.get('layout', {
@@ -45,7 +58,7 @@ def publication(item, index, selected):
     src = html.escape(item['thumbnail'], quote=True)
     alt = html.escape(item.get('thumbnail_alt', ''), quote=True)
     image = f'<img src="" data-src="{src}" alt="{alt}" />' if layout['deferred'] else f'<img src="{src}" alt="{alt}" />'
-    blocks = [item['title_html'], item['authors_html'], item['venue_html']]
+    blocks = [item['title_html'], link_authors(item['authors_html'], author_urls), item['venue_html']]
     if item.get('links'):
         blocks.append(', '.join(f'<a href="{html.escape(link["url"], quote=True)}">{html.escape(link["label"])}</a>' for link in item['links']))
     paragraphs = []
@@ -72,7 +85,9 @@ def build():
             selected = [item.get('selected', author_position(item) <= 2) for item in papers]
             values['selected_count'] = sum(selected)
             values['total_count'] = len(papers)
-            values['publications'] = ''.join(publication(item, i, selected[i]) for i, item in enumerate(papers))
+            values['publications'] = ''.join(
+                publication(item, i, selected[i], data['author_urls']) for i, item in enumerate(papers)
+            )
         template = f'{name}.html'
         if name != 'home' and 'project' in data:
             template = 'project.html'

@@ -1,3 +1,14 @@
+/* Keep linked bylines quieter than the paper and project links. */
+[data-publication] .text-component a.publication-author {
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: rgba(66, 71, 79, .28);
+  text-underline-offset: .15em;
+}
+[data-publication] .text-component a.publication-author:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
+}
+
 /* One list stays in publication order. Older browsers show the full list. */
 .publication-views [role="radiogroup"] { display: none; }
 @supports selector(:has(*)) {
