@@ -1,8 +1,14 @@
+[data-publication] .text-component:has(> [data-topic]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem .7rem;
+}
+
 /* The same topic always has the same color in both publication views. */
 [data-publication] [data-topic] {
   display: inline-block;
-  vertical-align: .08em;
-  margin-inline-end: .4em;
+  font-family: system-ui, sans-serif;
   padding: .24em .66em;
   border-radius: .42em;
   font-size: max(12px, .8125em);
@@ -20,9 +26,14 @@
 [data-publication] [data-topic="Fluid Simulation"]  { color: #2455a4; background: #e2eeff; }
 [data-publication] [data-topic="Neural PDEs"]       { color: #785407; background: #fff2cc; }
 
-/* Keep video titles together when a tagged venue wraps onto two lines. */
-[data-publication] .style-6:has([data-topic]) { text-wrap: pretty; }
-[data-publication] .style-6:has([data-topic]) a { white-space: nowrap; }
+@media (max-width: 430px) {
+  [data-publication] .text-component:has(> [data-topic]) { column-gap: .5rem; }
+  [data-publication] [data-topic] { padding-inline: .5em; }
+}
+
+/* Keep video titles together when a venue wraps onto two lines. */
+[data-publication] .style-6 { text-wrap: pretty; }
+[data-publication] .style-6 a { white-space: nowrap; }
 
 /* Keep linked bylines quieter than the paper and project links. */
 [data-publication] .text-component a.publication-author {
