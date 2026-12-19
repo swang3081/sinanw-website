@@ -1,9 +1,11 @@
-[data-publication] .text-component:has(> [data-topic]) {
+[data-publication] .text-component:has(> .publication-topics),
+.publication-topics {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: .4rem .7rem;
 }
+.publication-topics { gap: .32rem .38rem; }
 
 /* The same topic always has the same color in both publication views. */
 [data-publication] [data-topic] {
@@ -18,16 +20,34 @@
   color: #42474f;
   background: #eef0f3;
 }
-[data-publication] [data-topic="3D Reconstruction"] { color: #984112; background: #ffebdd; }
-[data-publication] [data-topic="AI Agents"]         { color: #066378; background: #daf3f8; }
-[data-publication] [data-topic="Cloth Simulation"]  { color: #a12d52; background: #fce5ee; }
-[data-publication] [data-topic="Generative AI"]     { color: #6837a5; background: #efe6ff; }
-[data-publication] [data-topic="Neural Operator"]   { color: #106644; background: #ddf5e8; }
-[data-publication] [data-topic="Fluid Simulation"]  { color: #2455a4; background: #e2eeff; }
-[data-publication] [data-topic="Neural PDEs"]       { color: #785407; background: #fff2cc; }
+.publication-topics [data-topic="Physical Simulation"] { color: #0c635f; background: #dcf4f0; }
+.publication-topics [data-topic="Physical AI"] { color: #4943a2; background: #e9eaff; }
+.publication-topics [data-topic="3D Reconstruction"],
+.publication-topics [data-topic="3D Generation"],
+.publication-topics [data-topic="Contact & Collision Handling"],
+.publication-topics [data-topic="Particle Methods"] { color: #984112; background: #ffebdd; }
+.publication-topics [data-topic="AI Agents"],
+.publication-topics [data-topic="Flow Matching"],
+.publication-topics [data-topic="Diffusion"] { color: #066378; background: #daf3f8; }
+.publication-topics [data-topic="Cloth Simulation"],
+.publication-topics [data-topic="Water Waves"],
+.publication-topics [data-topic="Few-Step Generation"] { color: #a12d52; background: #fce5ee; }
+.publication-topics [data-topic="Generative AI"],
+.publication-topics [data-topic="Vortex Methods"],
+.publication-topics [data-topic="GPU Computing"],
+.publication-topics [data-topic="3DGS"] { color: #6837a5; background: #efe6ff; }
+.publication-topics [data-topic="Neural Operator"],
+.publication-topics [data-topic="Real-Time"],
+.publication-topics [data-topic="Neural Fields"] { color: #106644; background: #ddf5e8; }
+.publication-topics [data-topic="Fluid Simulation"] { color: #2455a4; background: #e2eeff; }
+.publication-topics [data-topic="Language Models"],
+.publication-topics [data-topic="Vision-Language Models"],
+.publication-topics [data-topic="Optimal Transport"],
+.publication-topics [data-topic="Flow Maps"],
+.publication-topics [data-topic="Neural PDEs"] { color: #785407; background: #fff2cc; }
 
 @media (max-width: 430px) {
-  [data-publication] .text-component:has(> [data-topic]) { column-gap: .5rem; }
+  [data-publication] .text-component:has(> .publication-topics) { column-gap: .5rem; }
   [data-publication] [data-topic] { padding-inline: .5em; }
 }
 

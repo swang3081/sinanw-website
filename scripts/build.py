@@ -61,10 +61,11 @@ def publication(item, index, selected, author_urls):
     blocks = [item['title_html'], link_authors(item['authors_html'], author_urls), item['venue_html']]
     if item.get('links'):
         blocks.append(', '.join(f'<a href="{html.escape(link["url"], quote=True)}">{html.escape(link["label"])}</a>' for link in item['links']))
-    if item.get('topic'):
-        # Keep the links together before the tag. Without links the venue is the last row.
-        topic = html.escape(item['topic'], quote=True)
-        blocks[-1] = f'<span>{blocks[-1]}</span> <span data-topic="{topic}">{topic}</span>'
+    if item.get('topics'):
+        # Wrap the badges as a group after the resource links (or the venue if no links).
+        topics = (html.escape(label, quote=True) for label in item['topics'])
+        badges = ' '.join(f'<span data-topic="{topic}">{topic}</span>' for topic in topics)
+        blocks[-1] = f'<span>{blocks[-1]}</span> <span class="publication-topics">{badges}</span>'
     paragraphs = []
     for ident, style, content in zip(layout['text_ids'], (4, 2, 6, 2), blocks):
         instance = int(ident[4:]) if ident.startswith('text') and ident[4:].isdigit() else 33

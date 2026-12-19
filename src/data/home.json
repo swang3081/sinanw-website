@@ -49,7 +49,7 @@
   "publications": [
     {
       "title_html": "LoCoSplat: Real-Time <span style=\"white-space:nowrap\">Feed-Forward</span> 3D Gaussian Splatting with <span style=\"white-space:nowrap\">Minimal 3D Reasoning</span>",
-      "topic": "3D Reconstruction",
+      "topics": ["3D Reconstruction", "3DGS", "Real-Time"],
       "authors_html": "<strong>Sinan Wang</strong>*, Jinjin He*, Yuchen Sun, Duowen Chen, Shenyifan Lu, and Bo Zhu (*: co-first author)",
       "venue_html": "<em>International Conference on Learning Representations (ICLR 2027)</em>",
       "thumbnail": "/locosplat/figures/teaser.png",
@@ -63,7 +63,7 @@
     },
     {
       "title_html": "GPUPhysBench: Benchmarking Coding Agents for Correct and Efficient GPU <span style=\"white-space:nowrap\">Physics Simulation</span>",
-      "topic": "AI Agents",
+      "topics": ["Physical Simulation", "AI Agents", "GPU Computing"],
       "authors_html": "Yuchen Sun, <strong>Sinan Wang</strong>, Jinjin He, and <span style=\"white-space:nowrap\">Bo Zhu</span>",
       "venue_html": "<em>International Conference on Learning Representations (ICLR 2027)</em>",
       "thumbnail": "assets/images/gpuphysbench-simulations.svg",
@@ -76,7 +76,7 @@
     },
     {
       "title_html": "EPIC: Robust Self-Intersection Handling via Early Prevention in Neural Cloth Simulation",
-      "topic": "Cloth Simulation",
+      "topics": ["Physical Simulation", "Cloth Simulation", "Contact & Collision Handling"],
       "authors_html": "<strong>Sinan Wang</strong>, Zhouyingcheng Liao, Jinjin He, Yuchen Sun, Duowen Chen, Jihun Yu, Taku Komura, and Bo Zhu",
       "venue_html": "<em>arXiv preprint, 2026</em>",
       "thumbnail": "assets/images/epic.jpg",
@@ -102,7 +102,7 @@
     },
     {
       "title_html": "Rethinking the Roles of Diffusion and Decoding: Predictive-State Flows for Parallel Language Generation",
-      "topic": "Generative AI",
+      "topics": ["Generative AI", "Language Models", "Diffusion"],
       "authors_html": "Jinjin He*, Xinsong Feng*, Lucheng Fu, <strong style=\"white-space:nowrap\">Sinan Wang</strong>, Bo Zhu, and Jiayun Wang <span style=\"white-space:nowrap\">(*: co-first author)</span>",
       "venue_html": "<em>arXiv preprint, 2026</em>",
       "thumbnail": "assets/images/psf-prefix.png",
@@ -116,7 +116,7 @@
     },
     {
       "title_html": "A Simulation-Grounded Agentic VLM Framework for Wildfire <span style=\"white-space:nowrap\">Monitoring and Reporting</span>",
-      "topic": "AI Agents",
+      "topics": ["Physical Simulation", "AI Agents", "Vision-Language Models"],
       "authors_html": "Duowen Chen, Yuchen Sun, Zhiqi Li, Yuxuan Liao, <strong style=\"white-space:nowrap\">Sinan Wang</strong>, Bart van Bloemen Waanders, and <span style=\"white-space:nowrap\">Bo Zhu</span>",
       "venue_html": "<em>arXiv preprint, 2026</em>",
       "thumbnail": "assets/images/wildfire-vlm.jpg",
@@ -128,7 +128,7 @@
     },
     {
       "title_html": "A Variational Optimal Transport Operator on <span style=\"white-space:nowrap\">Incompressible Flow</span>",
-      "topic": "Neural Operator",
+      "topics": ["Physical AI", "Neural Operator", "Optimal Transport"],
       "authors_html": "Jinjin He, Shenyifan Lu, <strong style=\"white-space:nowrap\">Sinan Wang</strong>, Zhiqi Li, Duowen Chen, and <span style=\"white-space:nowrap\">Bo Zhu</span>",
       "venue_html": "<em>arXiv preprint, 2026</em>",
       "thumbnail": "assets/images/viot-3d-letters.webp",
@@ -143,7 +143,7 @@
     },
     {
       "title_html": "Neural Harmonic Measure Operator",
-      "topic": "Neural Operator",
+      "topics": ["Physical AI", "Neural Operator", "Neural PDEs"],
       "authors_html": "Jinjin He, <strong>Sinan Wang</strong>, Yuchen Sun, Bo Zhu",
       "venue_html": "<em>Neural Information Processing Systems (NeurIPS 2026)</em>",
       "links": [
@@ -179,7 +179,7 @@
     },
     {
       "title_html": "Hamiltonian Two-Way Coupling of Nonlinear Waves and 3D Flows",
-      "topic": "Fluid Simulation",
+      "topics": ["Physical Simulation", "Fluid Simulation", "Water Waves"],
       "authors_html": "<strong>Sinan Wang</strong>*, Ruicheng Wang*, Taiyuan Zhang, Fan Feng, Jinjin He, Yuchen Sun, Zhiqi Li, and Bo Zhu (*: co-first author)",
       "venue_html": "<em>ACM Transactions on Graphics (SIGGRAPH Asia 2026)</em>",
       "links": [
@@ -219,7 +219,7 @@
     },
     {
       "title_html": "Unified Long-Short Flow Maps for Fast Generation",
-      "topic": "Generative AI",
+      "topics": ["Generative AI", "Flow Maps", "Few-Step Generation"],
       "authors_html": "Zhiqi Li, Jinjin He, Duowen Chen, Ruicheng Wang, Shenyifan Lu, Yuxuan Liao, Yuchen Sun, <strong>Sinan Wang</strong>, and Bo Zhu",
       "venue_html": "<em>SIGGRAPH Asia 2026 Conference Papers</em>",
       "links": [],
@@ -241,7 +241,7 @@
     },
     {
       "title_html": "Hermite-NGP: Gradient-Augmented Hash Encoding for Learning PDEs",
-      "topic": "Neural PDEs",
+      "topics": ["Physical AI", "Neural PDEs", "Neural Fields"],
       "selected": true,
       "authors_html": "Jinjin He, Zhiqi Li, <strong>Sinan Wang</strong>, Bo Zhu",
       "venue_html": "<em>ICML 2026</em>",
@@ -278,7 +278,7 @@
     },
     {
       "title_html": "Generative Modeling with Orbit-Space Particle Flow Matching",
-      "topic": "Generative AI",
+      "topics": ["Generative AI", "Flow Matching", "3D Generation"],
       "authors_html": "<strong>Sinan Wang</strong>*, Jinjin He*, Shenyifan Lu, Ruicheng Wang, Greg Turk, and Bo Zhu (*: co-first author)",
       "venue_html": "<em>ACM Transactions on Graphics (SIGGRAPH 2026)</em>",
       "links": [
@@ -318,7 +318,7 @@
     },
     {
       "title_html": "Fluid Simulation on Vortex Particle Flow Maps",
-      "topic": "Fluid Simulation",
+      "topics": ["Physical Simulation", "Fluid Simulation", "Vortex Methods"],
       "authors_html": "<strong>Sinan Wang</strong>, Junwei Zhou, Fan Feng, Zhiqi Li, Yuchen Sun, Duowen Chen, Greg Turk, and Bo Zhu",
       "venue_html": "<em>ACM Transactions on Graphics (SIGGRAPH 2025)</em> · <span style=\"color: #E67E22\"><a href=\"https://www.youtube.com/watch?v=HfHC0wNYry8\"><strong>Technical Papers Trailer</strong></a></span> &amp; <span style=\"color: #E67E22\"><a href=\"https://www.youtube.com/watch?v=rRMlhHDCNr0\"><strong>2-Minute Papers</strong></a></span>",
       "links": [
@@ -358,7 +358,7 @@
     },
     {
       "title_html": "Leapfrog Flow Maps for Real-Time Fluid Simulation",
-      "topic": "Fluid Simulation",
+      "topics": ["Physical Simulation", "Fluid Simulation", "Real-Time"],
       "authors_html": "Yuchen Sun, Junlin Li, Ruicheng Wang, <strong>Sinan Wang</strong>, Zhiqi Li, Bart G. van Bloemen Waanders, and Bo Zhu",
       "venue_html": "<em>ACM Transactions on Graphics (SIGGRAPH 2025)</em>",
       "links": [
@@ -398,7 +398,7 @@
     },
     {
       "title_html": "EDGE: Epsilon-Difference Gradient Evolution for Buffer-Free Flow Maps",
-      "topic": "Fluid Simulation",
+      "topics": ["Physical Simulation", "Fluid Simulation", "Flow Maps"],
       "authors_html": "Zhiqi Li*, Ruicheng Wang*, Junlin Li*, Duowen Chen, <strong>Sinan Wang</strong>, and Bo Zhu",
       "venue_html": "<em>ACM Transactions on Graphics (SIGGRAPH 2025)</em>",
       "links": [
@@ -438,7 +438,7 @@
     },
     {
       "title_html": "An Eulerian Vortex Method on Flow Maps",
-      "topic": "Fluid Simulation",
+      "topics": ["Physical Simulation", "Fluid Simulation", "Vortex Methods"],
       "authors_html": "<strong>Sinan Wang</strong>, Yitong Deng, Molin Deng, Hong-Xing Yu, Junwei Zhou, Duowen Chen, Taku Komura, Jiajun Wu, and Bo Zhu",
       "venue_html": "<em>ACM Transactions on Graphics (SIGGRAPH Asia 2024)</em>",
       "links": [
@@ -478,7 +478,7 @@
     },
     {
       "title_html": "SENC: Handling Self-collision in Neural Cloth Simulation",
-      "topic": "Cloth Simulation",
+      "topics": ["Physical Simulation", "Cloth Simulation", "Contact & Collision Handling"],
       "authors_html": "Zhouyingcheng Liao*, <strong>Sinan Wang*</strong>, Taku Komura (*: co-first author)",
       "venue_html": "<em>ECCV 2024</em>",
       "links": [
@@ -518,7 +518,7 @@
     },
     {
       "title_html": "Eulerian-Lagrangian Fluid Simulation on Particle Flow Maps",
-      "topic": "Fluid Simulation",
+      "topics": ["Physical Simulation", "Fluid Simulation", "Particle Methods"],
       "authors_html": "Junwei Zhou, Duowen Chen, Molin Deng, Yitong Deng, Yuchen Sun, <strong>Sinan Wang</strong>, Shiying Xiong, and Bo Zhu",
       "venue_html": "<em>ACM Transactions on Graphics (SIGGRAPH 2024)</em>",
       "links": [
