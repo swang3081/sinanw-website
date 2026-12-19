@@ -65,6 +65,10 @@ LoCoSplat 的 `source_url` 用作页面规范地址。模型链接在 `project.l
 
 ### 添加主页论文
 
+按论文署名顺序填写 `authors_html`，作者之间用英文逗号分隔。构建时自动识别
+`Sinan Wang` 的署名位置，默认在 Selected Publications 显示前 3 位署名的论文。
+All Publications 按 `publications` 数组顺序显示全部论文，两栏的数量会自动更新。
+
 在 `src/data/home.json` 的 `publications` 开头添加一项，沿用 publication 组件。
 新论文可以省略 `layout`；已有论文的 `layout` 用于保持原来的排版。
 

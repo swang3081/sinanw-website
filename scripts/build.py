@@ -23,7 +23,17 @@ def render(template, values):
     return re.sub(r'\{\{([a-zA-Z0-9_.]+)\}\}', replacement, template)
 
 
-def publication(item, index):
+def author_position(item):
+    """Read the byline in display order, ignoring markup and co-author markers."""
+    byline = html.unescape(re.sub(r'<[^>]*>', '', item['authors_html']))
+    authors = re.split(r'\s*,\s*(?:and\s+)?|\s+and\s+', byline)
+    for position, author in enumerate(authors, start=1):
+        if re.match(r'^Sinan\s+Wang\b', author.strip()):
+            return position
+    raise ValueError(f'Cannot find Sinan Wang in the author list for {item["title_html"]}')
+
+
+def publication(item, index, selected):
     # Existing IDs preserve the source selectors exactly. New publications may
     # omit layout; the original instance-12 rules provide the same responsive layout.
     layout = item.get('layout', {
@@ -43,7 +53,8 @@ def publication(item, index):
         instance = int(ident[4:]) if ident.startswith('text') and ident[4:].isdigit() else 33
         paragraphs.append(f'<p id="{ident}" class="text-component instance-{instance} style-{style}">{content}</p>')
     return render((ROOT / 'src/components/publication.html').read_text(encoding='utf-8').strip(),
-                  {**layout, 'image': image, 'text_blocks': ''.join(paragraphs)})
+                  {**layout, 'image': image, 'text_blocks': ''.join(paragraphs),
+                   'visibility': 'selected' if selected else 'all-only'})
 
 
 def build():
@@ -57,7 +68,11 @@ def build():
         data = json.loads((ROOT / 'src/data' / f'{name}.json').read_text(encoding='utf-8'))
         values = {'site_url': SITE_URL, **{f'text.{key}': value for key, value in data['texts'].items()}}
         if name == 'home':
-            values['publications'] = ''.join(publication(item, i) for i, item in enumerate(data['publications']))
+            papers = data['publications']
+            selected = [author_position(item) <= 3 for item in papers]
+            values['selected_count'] = sum(selected)
+            values['total_count'] = len(papers)
+            values['publications'] = ''.join(publication(item, i, selected[i]) for i, item in enumerate(papers))
         template = f'{name}.html'
         if name != 'home' and 'project' in data:
             template = 'project.html'
