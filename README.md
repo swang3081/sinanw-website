@@ -65,10 +65,10 @@ LoCoSplat 的 `source_url` 用作页面规范地址。模型链接在 `project.l
 
 ### 添加主页论文
 
-按论文署名顺序填写 `authors_html`，作者之间用英文逗号分隔。构建时自动识别
-`Sinan Wang` 的署名位置，Selected Publications 默认只显示第一或第二作者的论文。
-单篇论文可用 `"selected": true` 加入精选，或用 `"selected": false` 仅在完整列表显示。
-目前第三作者的论文中，只有 Hermite-NGP 标记了 `"selected": true`。
+按论文署名顺序填写 `authors_html`，作者之间用英文逗号分隔。
+Selected Publications 只显示 Sinan Wang 署名第一或共同一作的论文。
+共同一作需在所有共同一作姓名后标注 `*`。构建时会检查首位作者和 Sinan Wang
+是否都带星号，星号放在 `<strong>` 标签内外均可。
 All Publications 按 `publications` 数组顺序显示全部论文，两栏的数量会自动更新。
 
 在 `src/data/home.json` 的 `author_urls` 里维护作者主页，姓名按论文里的拼写填写，

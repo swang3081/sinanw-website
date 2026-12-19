@@ -24,13 +24,14 @@ def render(template, values):
     return re.sub(r'\{\{([a-zA-Z0-9_.]+)\}\}', replacement, template)
 
 
-def author_position(item):
-    """Read the byline in display order, ignoring markup and co-author markers."""
+def is_first_or_cofirst(item):
+    """A shared asterisk after the first author's name and Sinan's marks co-first credit."""
     byline = html.unescape(re.sub(r'<[^>]*>', '', item['authors_html']))
     authors = re.split(r'\s*,\s*(?:and\s+)?|\s+and\s+', byline)
     for position, author in enumerate(authors, start=1):
-        if re.match(r'^Sinan\s+Wang\b', author.strip()):
-            return position
+        match = re.match(r'^Sinan\s+Wang\b\s*(\*)?', author.strip())
+        if match:
+            return position == 1 or (match[1] == '*' and authors[0].rstrip().endswith('*'))
     raise ValueError(f'Cannot find Sinan Wang in the author list for {item["title_html"]}')
 
 
@@ -90,7 +91,7 @@ def build():
             css = DIST / 'styles' / 'publications.css'
             values['publications_css_version'] = sha256(css.read_bytes()).hexdigest()[:12]
             papers = data['publications']
-            selected = [item.get('selected', author_position(item) <= 2) for item in papers]
+            selected = [is_first_or_cofirst(item) for item in papers]
             values['selected_count'] = sum(selected)
             values['total_count'] = len(papers)
             values['publications'] = ''.join(

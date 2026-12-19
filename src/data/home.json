@@ -242,7 +242,6 @@
     {
       "title_html": "Hermite-NGP: Gradient-Augmented Hash Encoding for Learning PDEs",
       "topics": ["Physical AI", "Neural PDEs", "Neural Fields"],
-      "selected": true,
       "authors_html": "Jinjin He, Zhiqi Li, <strong>Sinan Wang</strong>, Bo Zhu",
       "venue_html": "<em>ICML 2026</em>",
       "links": [
