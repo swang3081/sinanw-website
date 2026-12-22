@@ -172,9 +172,9 @@
               ["23.86", "0.840", "0.171"]
             ],
             "AnySplat‡": [
-              ["25.37", "0.811", "0.140"],
-              ["25.55", "0.815", "0.136"],
-              ["27.23", "0.882", "0.107"]
+              ["23.95", "0.775", "0.145"],
+              ["25.95", "0.844", "0.118"],
+              ["27.23", "0.882", "0.108"]
             ],
             "WorldMirror‡": [
               ["29.20", "0.914", "0.106"],
@@ -212,7 +212,7 @@
               ["30.57", "0.934", "0.082"]
             ]
           },
-          "note": "<a href=\"https://github.com/swang3081/LoCoSplat/blob/439bdeb8c6cfe325ad7b9231a1b7fa11c1f771ec/README.md#realestate10k\">ICLR 2027 results</a> across eight target views per scene. Bold marks the best value in each column. ‡ Pose-free models evaluated with ground-truth cameras. § Posed model. Both groups use released checkpoints without retraining.",
+          "note": "<a href=\"https://github.com/swang3081/LoCoSplat/blob/c6ea5e1fe667cc2f12f3546b03ecf19db5640946/README.md#results\">ICLR 2027 results</a> across eight target views per scene. Bold marks the best value in each column. ‡ We evaluated the pose-free models on their official evaluation paths (AnySplat, QuerySplat: predicted target cameras; WorldMirror: ground-truth camera priors). § Posed model. Both groups use released checkpoints without retraining.",
           "context": "At 24 views, LoCoSplat gains 3.33 dB over retrained VolSplat with its default 128 plane-sweep depth candidates. Retraining VolSplat with the same 64 candidates as LoCoSplat narrows the gap to 0.17 dB."
         }
       },
